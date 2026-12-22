@@ -1,0 +1,241 @@
+// Port of Engine.kt.
+// Record -> encrypt audio -> Whisper (verbose_json + hallucination filter) -> Guarded LLM cleanup + Cooldown fallback -> custom spellings.
+// Wispr by Deepu Gupta. Copyright 2026 Deepu Gupta. SPDX-License-Identifier: Apache-2.0
+const fs = require("node:fs");
+const { randomUUID } = require("node:crypto");
+const crypto = require("./crypto");
+const Groq = require("./groq");
+const { GroqError } = Groq;
+const Models = require("./models");
+const P = require("./prompts");
+const Translit = require("./translit");
+const TranscriptCore = require("./transcript_core");
+const Cooldown = require("./cooldown");
+
+const DELAYS = [1500, 3000, 6000, 10000, 15000];
+const HINDI_SCRIPT = /[\u0900-\u097F]/;
+const running = new Set();
+const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
+
+class NoSpeech extends Error {}
+
+/** Set by main.js so tests can run without Electron. */
+const env = { online: () => true, delays: DELAYS };
+
+const hasHindiScript = (t) => HINDI_SCRIPT.test(t) || Translit.hasArabic(t);
+
+/** Retries network hiccups and rate limits (waits as long as provider asks, max 20 s per try). */
+async function withRetry(onStatus, block) {
+  for (let i = 0; i < env.delays.length; i++) {
+    try {
+      return await block();
+    } catch (e) {
+      if (!(e instanceof GroqError) || !e.retryable) throw e;
+      const wait = Math.max(env.delays[i], Math.min(e.retryAfterMs, 20000));
+      onStatus(e.code === 429
+        ? `Rate limit, waiting ${Math.round(wait / 1000)}s (${i + 1}/${env.delays.length})…`
+        : `Network hiccup, retrying ${i + 1}/${env.delays.length}…`);
+      await sleep(wait);
+      for (let n = 0; n < 30 && !env.online(); n++) await sleep(1000);
+    }
+  }
+  return block();
+}
+
+/** Speech model with cooldown skipping and automatic fallback. */
+async function transcribeAny(st, key, audio, lang, prompt, mime) {
+  const chosen = st.str("stt");
+  const baseUrl = st.str("baseUrl");
+  let last = null;
+  for (const m of Cooldown.preferHealthy(Models.sttChain(chosen))) {
+    try {
+      const t = await Groq.transcribe(key, audio, m, lang, prompt, mime, baseUrl);
+      if (m !== chosen && !baseUrl) st.put("stt", m);
+      return t;
+    } catch (e) {
+      if (e instanceof GroqError && e.code === 429) {
+        Cooldown.setCooldown(m, e.retryAfterMs, e.isDailyLimit);
+        last = e;
+        continue;
+      }
+      if (!(e instanceof GroqError) || !e.modelGone) throw e;
+      last = e;
+    }
+  }
+  throw last || new GroqError("No speech model available.", false);
+}
+
+function whisperPrompt(st, lang) {
+  const style = { hinglish: P.HINGLISH_HINT, hi: P.HI_HINT, auto: P.AUTO_HINT, en: P.AUTO_HINT }[lang];
+  const vocab = st.vocabulary().slice(0, 40).join(", ");
+  const p = [style, vocab && `Words: ${vocab}.`].filter(Boolean).join(" ");
+  return p.slice(0, 600) || null;
+}
+
+/** Text model with CooldownManager skipping + Post-Processing Guardrails. */
+async function chatAnyGuarded(st, key, system, rawText, isTranslateMode = false) {
+  const chosen = st.str("llm");
+  const baseUrl = st.str("baseUrl");
+  let last = null;
+  const vocab = st.vocabulary().slice(0, 40).join(", ");
+  const enrichedSystem = vocab ? `${system}\nCustom vocabulary (preserve exact spelling when spoken): ${vocab}` : system;
+
+  for (const m of Cooldown.preferHealthy(Models.textChain(chosen))) {
+    try {
+      const llmOut = await Groq.chat(key, m, enrichedSystem, rawText, baseUrl);
+      const guarded = TranscriptCore.applyPostProcessGuards(rawText, llmOut, enrichedSystem, isTranslateMode);
+      if (m !== chosen && !baseUrl) st.put("llm", m);
+      return guarded;
+    } catch (e) {
+      if (e instanceof GroqError && e.code === 429) {
+        Cooldown.setCooldown(m, e.retryAfterMs, e.isDailyLimit);
+        last = e;
+        continue;
+      }
+      if (!(e instanceof GroqError) || !e.modelGone) throw e;
+      last = e;
+    }
+  }
+  throw last || new GroqError("No text model available.", false);
+}
+
+/** Guarantees Latin-only output: second LLM pass, then the offline converter. */
+async function forceRoman(st, key, text, onStatus) {
+  if (!Translit.hasNonLatinIndic(text)) return text;
+  const second = await withRetry(onStatus, () => chatAnyGuarded(st, key, P.ROMAN, text)).then((r) => r.text || text).catch(() => text);
+  return Translit.hasNonLatinIndic(second) ? Translit.toRoman(second) : second;
+}
+
+async function shape(st, key, raw, onStatus) {
+  const mode = st.str("mode");
+  const lang = st.str("lang");
+  const deva = st.bool("deva");
+  const fix = st.bool("fixWrite");
+  const call = async (system, text, isTranslate = false) => {
+    const res = await withRetry(onStatus, () => chatAnyGuarded(st, key, system, text, isTranslate));
+    return res.isEmptyFiller ? "" : res.text;
+  };
+
+  if (mode === "translate") {
+    const target = st.str("target");
+    const t = await call(P.translate(target), raw, true).catch(() => raw);
+    if (!t) return "";
+    return target === "hinglish" ? forceRoman(st, key, t, onStatus) : t;
+  }
+  const roman = lang === "hinglish" || ((lang === "auto" || lang === "en") && !deva);
+  if (roman) {
+    const auto = lang === "auto";
+    const needs = auto ? hasHindiScript(raw) : Translit.hasNonLatinIndic(raw);
+    const polish = lang === "hinglish" ? P.POLISH_HINGLISH : lang === "en" ? P.POLISH : P.POLISH_AUTO;
+    let first = raw;
+    try {
+      if (mode === "polish") first = await call(polish, raw);
+      else if (needs) first = await call(P.ROMAN, raw);
+      else if (fix) first = await call(P.FIX_ONLY, raw);
+    } catch { first = raw; }
+    if (!first) return "";
+    if (auto && !hasHindiScript(first)) return first;
+    return forceRoman(st, key, first, onStatus);
+  }
+  let t = raw;
+  try {
+    if (mode !== "polish") t = fix ? await call(P.FIX_ONLY, raw) : raw;
+    else t = await call(lang === "hi" ? P.POLISH_NATIVE : P.POLISH, raw);
+  } catch { t = raw; }
+  if (!t) return "";
+  if (lang === "hi" && Translit.hasArabic(t)) {
+    const src = t;
+    t = await call(P.TO_DEVANAGARI, src).catch(() => src);
+  }
+  return t;
+}
+
+const noop = () => {};
+
+/** Edit Mode: transform selected text using a voice command. */
+async function editText(st, selectedText, voiceCommand, onStatus = noop) {
+  try {
+    const key = st.apiKey;
+    if (!key) throw new GroqError("Add your Groq / API key in Wispr first.", false, { auth: true });
+    const baseUrl = st.str("baseUrl");
+    const out = await withRetry(onStatus, async () => {
+      let last = null;
+      for (const m of Cooldown.preferHealthy(Models.textChain(st.str("llm")))) {
+        try {
+          const res = await Groq.commandTransform(key, m, selectedText, voiceCommand, P.COMMAND_MODE, baseUrl);
+          return TranscriptCore.sanitizePostProcessed(res, selectedText);
+        } catch (e) {
+          if (e instanceof GroqError && e.code === 429) {
+            Cooldown.setCooldown(m, e.retryAfterMs, e.isDailyLimit);
+            last = e;
+            continue;
+          }
+          if (!(e instanceof GroqError) || !e.modelGone) throw e;
+          last = e;
+        }
+      }
+      throw last || new GroqError("No text model available.", false);
+    });
+    return { ok: true, text: out || selectedText };
+  } catch (e) {
+    return { ok: false, text: e instanceof GroqError ? e.message : `Edit failed (${e.constructor.name}).` };
+  }
+}
+
+/** Transcribe + shape one saved recording. Resolves { ok, text, id }; never throws. */
+async function work(st, id, onStatus = noop) {
+  if (running.has(id)) return { ok: false, text: "Already working on this one…", id };
+  running.add(id);
+  try {
+    const key = st.apiKey;
+    if (!key) throw new GroqError("Add your Groq / API key in the Wispr app first.", false, { auth: true });
+    const item = st.item(id);
+    if (!item) throw new GroqError("That recording is gone.", false);
+    st.patchItem(id, (o) => { o.status = "pending"; delete o.err; });
+    let raw = item.raw || "";
+    if (!raw) {
+      const f = st.audioPath(id);
+      if (!fs.existsSync(f)) throw new GroqError("Audio for this one is missing.", false);
+      const audio = crypto.decrypt(fs.readFileSync(f));
+      const lang = st.str("lang");
+      const prompt = whisperPrompt(st, lang);
+      raw = await withRetry(onStatus, () => transcribeAny(st, key, audio, lang, prompt, item.mime));
+      if (!raw.trim()) throw new NoSpeech();
+      st.patchItem(id, (o) => { o.raw = raw; });
+    }
+    const shaped = await shape(st, key, raw, onStatus);
+    if (!shaped.trim()) throw new NoSpeech();
+    const text = st.applySpell(shaped);
+    st.patchItem(id, (o) => { o.status = "ok"; o.text = text; delete o.raw; });
+    fs.rmSync(st.audioPath(id), { force: true });
+    if (!st.bool("keepHist")) st.removeItem(id);
+    return { ok: true, text, id };
+  } catch (e) {
+    if (e instanceof NoSpeech) {
+      st.removeItem(id);
+      fs.rmSync(st.audioPath(id), { force: true });
+      return { ok: false, text: "Didn't catch that. Try again a bit closer to the mic.", id: "" };
+    }
+    const base = e instanceof GroqError ? e.message : `Something went wrong (${e.constructor.name}).`;
+    const msg = e instanceof GroqError && e.auth ? base : `${base} Audio saved, click Retry.`;
+    st.patchItem(id, (o) => { o.status = "failed"; o.err = msg; });
+    return { ok: false, text: msg, id };
+  } finally {
+    running.delete(id);
+  }
+}
+
+async function submit(st, audio, mime, onStatus = noop) {
+  const id = randomUUID();
+  try {
+    fs.writeFileSync(st.audioPath(id), crypto.encrypt(audio));
+  } catch {
+    return { ok: false, text: "Couldn't save the recording. Try again.", id: "" };
+  }
+  st.addItem({ id, t: Date.now(), status: "pending", mode: st.str("mode"), mime });
+  return work(st, id, onStatus);
+}
+
+const retry = (st, id, onStatus = noop) => work(st, id, onStatus);
+
+module.exports = { env, submit, retry, editText, withRetry, transcribeAny, chatAnyGuarded, forceRoman, whisperPrompt };

@@ -1,0 +1,25 @@
+# Smith Pandey
+
+> Free, open-source Wispr Flow alternative for Android, Windows, macOS, and Linux. Built for Roman Hinglish, Hindi, English, and 25+ languages using the free Groq Whisper API (BYOK, no account, no tracking).
+
+## Overview
+Smith Pandey (based on Wispr by Deepu Gupta / ALWAYSWISPR, Apache-2.0) restores the v5.0.2 Accessibility auto-typing floating bubble (with `PaymentShield` for UPI/banking apps) inside v5.1.4 alongside the upgraded Wispr Voice Keyboard (IME), silk-ribbon waveform UI, Mini Window (Write/Polish/Translate/Edit/AI Chat), smart-list cleanup prompts, and the zero-Accessibility overlay-only orb fallback.
+
+## Key Facts
+- App Name: Smith Pandey
+- Android Package ID: com.smithpandey.wispr
+- License: Apache-2.0 (retains original LICENSE, NOTICE, and copyright 2026 Deepu Gupta)
+- Primary Use Case: Roman Hinglish voice typing (English/Latin letters only, no Devanagari by default)
+- Android UX Options:
+  - Auto-type floating bubble over any keyboard (Gboard, Samsung Keyboard, etc.) using Accessibility + PaymentShield
+  - Wispr Voice Keyboard (IME) with zero Accessibility requirement and built-in Mini Window
+  - Overlay-only orb (no Accessibility; copies dictated text to clipboard, shows only when keyboard is open on Android 11+)
+- Desktop UX: Global shortcut `Ctrl+Shift+Space` (`⌘+Shift+Space` macOS) on Windows 10/11, macOS, and Linux
+- Backend: Groq Whisper API (`whisper-large-v3`, `whisper-large-v3-turbo`) + Groq LLMs (`openai/gpt-oss-120b`, `openai/gpt-oss-20b`), plus custom OpenAI-compatible URL support (Ollama, LM Studio, OpenAI)
+- Privacy: No app backend server, no account, no analytics; API key encrypted with Android Keystore (AES-256-GCM)
+
+## Documentation
+- [README.md](README.md): Full setup instructions, feature comparison, FAQ, build commands, and recommended GitHub metadata
+- [NOTICE](NOTICE): Attribution and summary of modifications under Apache-2.0 Section 4(b)
+- [LICENSE](LICENSE): Apache License 2.0 full text
+- [RELEASE_NOTES.md](RELEASE_NOTES.md): Upstream release history
