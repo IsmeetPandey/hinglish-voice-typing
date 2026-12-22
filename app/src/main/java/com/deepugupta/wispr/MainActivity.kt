@@ -454,7 +454,7 @@ class MainActivity : Activity() {
         private const val HOST = "appassets.androidplatform.net"
         private const val REQ = 7
         private val KEY_RE = Regex("^gsk_[A-Za-z0-9_-]{20,200}$")
-        private val LIGHT_BG = 0xFFFBF7F2.toInt()
-        private val DARK_BG = 0xFF120D09.toInt()
+        private val LIGHT_BG = 0xFFFAF6F6.toInt()
+        private val DARK_BG = 0xFF0B0708.toInt()
     }
 }

@@ -236,10 +236,10 @@ class BubbleView(ctx: Context) : View(ctx) {
         val rad = h / 2f
         rect.set(left + d(1f), d(1f), left + cw - d(1f), h - d(1f))
         fill.shader = null
-        fill.color = 0xF5140A04.toInt()
+        fill.color = 0xF512080A.toInt()
         c.drawRoundRect(rect, rad, rad, fill)
         stroke.shader = null
-        stroke.color = 0xFFFF8A1F.toInt(); stroke.alpha = 95; stroke.strokeWidth = d(1.0f)
+        stroke.color = 0xFFE50914.toInt(); stroke.alpha = 128; stroke.strokeWidth = d(1.0f)
         c.drawRoundRect(rect, rad, rad, stroke)
         if (t < 0.35f) return
         val ca = ((t - 0.35f) / 0.65f).coerceIn(0f, 1f)
@@ -248,7 +248,7 @@ class BubbleView(ctx: Context) : View(ctx) {
         val bR = d(13.5f)
         val xL = left + d(5.5f) + bR
         val cy = h / 2f
-        fill.color = 0xFF2B231D.toInt(); fill.alpha = (255 * ca).toInt()
+        fill.color = 0xFF26191B.toInt(); fill.alpha = (255 * ca).toInt()
         c.drawCircle(xL, cy, bR, fill)
         stroke.color = Color.WHITE; stroke.alpha = (225 * ca).toInt(); stroke.strokeWidth = d(1.8f)
         val s = d(4.4f)
@@ -257,7 +257,7 @@ class BubbleView(ctx: Context) : View(ctx) {
 
         // Compact ✓ (done)
         val xR = left + cw - d(5.5f) - bR
-        fill.shader = LinearGradient(xR, cy - bR, xR, cy + bR, 0xFFFF9A3D.toInt(), 0xFFE85D04.toInt(), Shader.TileMode.CLAMP)
+        fill.shader = LinearGradient(xR, cy - bR, xR, cy + bR, 0xFFFF3B4A.toInt(), 0xFFB91C1C.toInt(), Shader.TileMode.CLAMP)
         fill.alpha = (255 * ca).toInt()
         c.drawCircle(xR, cy, bR, fill)
         fill.shader = null
@@ -279,7 +279,7 @@ class BubbleView(ctx: Context) : View(ctx) {
         val smooth = 1f - kotlin.math.exp(-dt * 18f)
 
         bar.shader = LinearGradient(0f, cy - maxH / 2f, 0f, cy + maxH / 2f,
-            intArrayOf(0xFFFFC27A.toInt(), 0xFFFF8A1F.toInt(), 0xFFE85D04.toInt()), null, Shader.TileMode.CLAMP)
+            intArrayOf(0xFFFFD0D4.toInt(), 0xFFFF2A3A.toInt(), 0xFFB91C1C.toInt()), null, Shader.TileMode.CLAMP)
         bar.alpha = (255 * ca).toInt()
         for (i in 0 until barCount) {
             val env = 0.45f + 0.55f * sin(PI.toFloat() * (i + 0.5f) / barCount)

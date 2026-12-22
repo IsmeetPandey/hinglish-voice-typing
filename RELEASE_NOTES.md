@@ -1,3 +1,20 @@
+## FlowVoice v5.1.8 — Full Itachi Crimson-Obsidian Visual Theme
+
+Cohesive visual upgrade bringing the Itachi Mangekyou Sharingan crimson-and-obsidian palette across every Android and desktop surface — without removing or changing any functionality.
+
+### Highlights
+- **Unified Itachi Crimson-Obsidian Palette:** Refreshed Light & Dark modes in the main app (`index.html`), floating mini window (`panel.html`), Android launch/system bars (`colors.xml`, `MainActivity.kt`), Voice Keyboard (`WisprImeService.kt`), floating recording pill (`BubbleView.kt`), and desktop pill (`bubble.html`).
+- **Home Screen Sharingan Orb:** Replaced the main-screen orange particle orb with the exact rotating **Itachi Mangekyou Sharingan** Canvas eye (soft crimson aura, 3 curved pinwheel blades, specular glass highlight, accelerated spin while transcribing).
+- **Crimson Silk-Ribbon Waveforms:** Upgraded all audio waveforms (Android home, floating bubble, keyboard, and desktop pill) to a matching scarlet-crimson silk gradient with deep obsidian pill bodies and crimson rims.
+- **Zero Feature Loss:** All dictation modes, `PaymentShield`, Accessibility auto-type bubble, `WisprImeService`, overlay-only fallback, permanent signing key, and `Updater.kt` fixes remain unchanged.
+
+### Downloads
+- **Android:** `FlowVoice-v5.1.8.apk` (updates directly in-app over `v5.1.7`!)
+- **Windows:** `FlowVoice-5.1.8-win-x64.exe` (installer) & `FlowVoice-5.1.8-portable.exe` (portable)
+- **macOS / Linux:** `.dmg`, `.zip`, `.AppImage`, `.deb`
+
+---
+
 ## FlowVoice v5.1.7 — Production Release (Signed Builds, OTA Updater & Custom Visual Identity)
 
 A major stability, distribution, and visual polish release bringing permanent release signing, hardened in-app updates, cohesive iconography, and full cross-platform installers.

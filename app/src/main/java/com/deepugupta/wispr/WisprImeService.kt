@@ -98,9 +98,9 @@ class WisprImeService : InputMethodService() {
 
     private fun buildInputView(): View {
         val dark = store.bool("dark")
-        val bg = if (dark) Color.parseColor("#120D09") else Color.parseColor("#FAF6F0")
-        val surface = if (dark) Color.parseColor("#241912") else Color.parseColor("#EFE7DC")
-        val ink = if (dark) Color.parseColor("#F7EFE6") else Color.parseColor("#1C1611")
+        val bg = if (dark) Color.parseColor("#0B0708") else Color.parseColor("#FAF6F6")
+        val surface = if (dark) Color.parseColor("#1B1114") else Color.parseColor("#F0E6E7")
+        val ink = if (dark) Color.parseColor("#F5EDED") else Color.parseColor("#171112")
 
         val outer = FrameLayout(this).apply {
             setBackgroundColor(bg)
@@ -205,9 +205,9 @@ class WisprImeService : InputMethodService() {
             gravity = Gravity.CENTER_VERTICAL
             visibility = View.GONE
             background = GradientDrawable().apply {
-                setColor(Color.parseColor("#140A04"))
+                setColor(Color.parseColor("#12080A"))
                 cornerRadius = dp(26).toFloat()
-                setStroke(dp(1), Color.parseColor("#55FF8A1F"))
+                setStroke(dp(1), Color.parseColor("#77E50914"))
             }
             setPadding(dp(6), dp(4), dp(6), dp(4))
             layoutParams = FrameLayout.LayoutParams(
@@ -216,7 +216,7 @@ class WisprImeService : InputMethodService() {
                 Gravity.CENTER
             )
         }
-        val cancelBtn = circleButton("✕", Color.parseColor("#2B231D"), Color.WHITE) {
+        val cancelBtn = circleButton("✕", Color.parseColor("#26191B"), Color.WHITE) {
             cancelRecording()
         }.apply {
             layoutParams = LinearLayout.LayoutParams(dp(40), dp(40))
@@ -227,7 +227,7 @@ class WisprImeService : InputMethodService() {
                 marginEnd = dp(6)
             }
         }
-        val doneBtn = circleButton("✓", Color.parseColor("#FF7A14"), Color.WHITE) {
+        val doneBtn = circleButton("✓", Color.parseColor("#DC2626"), Color.WHITE) {
             stopAndDictate()
         }.apply {
             layoutParams = LinearLayout.LayoutParams(dp(40), dp(40))
@@ -777,14 +777,14 @@ class WisprImeService : InputMethodService() {
             val phases = floatArrayOf(0f, 1.1f, 2.3f, 3.7f, 4.9f)
             val scales = floatArrayOf(1.0f, 0.86f, 0.72f, 0.94f, 0.58f)
             val colors = intArrayOf(
-                Color.argb(120, 232, 93, 4),
-                Color.argb(155, 255, 138, 31),
-                Color.argb(185, 255, 194, 122),
-                Color.argb(135, 255, 118, 20),
-                Color.argb(215, 255, 240, 212)
+                Color.argb(145, 185, 28, 28),
+                Color.argb(175, 229, 9, 20),
+                Color.argb(200, 255, 120, 130),
+                Color.argb(155, 239, 68, 68),
+                Color.argb(225, 255, 220, 224)
             )
 
-            pMesh.color = Color.argb(58, 255, 168, 72)
+            pMesh.color = Color.argb(60, 255, 65, 80)
             pMesh.strokeWidth = max(1f, resources.displayMetrics.density * 0.7f)
             for (i in 1 until steps step 2) {
                 val u = i / steps.toFloat()
@@ -819,7 +819,7 @@ class WisprImeService : InputMethodService() {
 
             pCore.shader = LinearGradient(
                 0f, cy, w, cy,
-                intArrayOf(Color.TRANSPARENT, Color.argb(175, 255, 165, 65), Color.argb(235, 255, 244, 223), Color.argb(175, 255, 165, 65), Color.TRANSPARENT),
+                intArrayOf(Color.TRANSPARENT, Color.argb(180, 255, 59, 74), Color.argb(238, 255, 228, 232), Color.argb(180, 255, 59, 74), Color.TRANSPARENT),
                 floatArrayOf(0f, 0.22f, 0.5f, 0.78f, 1f),
                 Shader.TileMode.CLAMP
             )

@@ -15,17 +15,17 @@
 <title>FlowVoice</title>
 <style>
 :root{
-  --bg: #fbf7f2;
-  --surface: #fffdfa;
-  --sunk: #f3ece4;
-  --line: #e4dbd0;
-  --ink: #191911;
-  --ink-2: #53534a;
-  --ink-3: #6a6962;
-  --accent: #f26b0f;
-  --accent-press: #d45700;
-  --accent-soft: #ffeadb;
-  --accent-ink: #fffaf5;
+  --bg: #faf6f6;
+  --surface: #ffffff;
+  --sunk: #f2e9ea;
+  --line: #e2d3d5;
+  --ink: #171112;
+  --ink-2: #554547;
+  --ink-3: #726163;
+  --accent: #c8102e;
+  --accent-press: #a30c24;
+  --accent-soft: #fce7ea;
+  --accent-ink: #fff8f8;
   --ok: #2e854d;
   --ok-soft: #def6e3;
   --err: #be2f2c;
@@ -161,7 +161,7 @@ main{display:flex;flex-direction:column;min-height:0}
   transition:opacity .28s var(--ease-out),transform .28s var(--ease-out)}
 .orb canvas{width:116px;height:116px;display:block;pointer-events:none}
 .stage[data-state="idle"] .orb:active,.stage[data-state="err"] .orb:active{transform:scale(.97)}
-.rpill{position:absolute;inset:18px 0;border-radius:999px;background:#140a04;border:1px solid rgba(255,138,31,.45);
+.rpill{position:absolute;inset:18px 0;border-radius:999px;background:#12080a;border:1px solid rgba(229,9,20,.55);
   display:grid;grid-template-columns:48px 1fr 48px;align-items:center;gap:6px;padding:0 6px;
   opacity:0;transform:scaleX(.4);pointer-events:none;transition:opacity .26s var(--ease-out),transform .3s var(--ease-out);
   box-shadow:0 14px 34px -14px rgba(242,107,15,.55)}
@@ -222,9 +222,9 @@ dialog.sheet::backdrop{background:rgba(23,23,12,.35)}
 /* dark mode (toggle in header + settings) */
 :root[data-theme="dark"]{
   color-scheme: dark;
-  --bg:#120d09; --surface:#1c1510; --sunk:#271d16; --line:#3a2c21;
-  --ink:#f6efe7; --ink-2:#d2c5b8; --ink-3:#a39486;
-  --accent:#ff8a1f; --accent-press:#ffa24a; --accent-soft:#3a2414; --accent-ink:#1a0d03;
+  --bg:#0b0708; --surface:#140d0f; --sunk:#1e1316; --line:#311e23;
+  --ink:#f5eded; --ink-2:#cab9bc; --ink-3:#947e82;
+  --accent:#e11d2e; --accent-press:#ff4b5c; --accent-soft:#351116; --accent-ink:#fff5f5;
   --ok:#4cc38a; --ok-soft:#1b3326; --err:#ff6b5e; --err-soft:#3a1f1c; --rec:#e5484d;
   --shadow-sm: 0 1px 2px rgba(0,0,0,.4); --shadow-lg: 0 18px 40px -18px rgba(0,0,0,.8);
 }
@@ -558,11 +558,11 @@ dialog.sheet::backdrop{background:rgba(23,23,12,.35)}
 
   const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
   const SILK = [
-    { f: 2.4, s: 2.6, p: 0.0, sc: 1.00, c: "rgba(232,93,4,0.52)", lw: 2.0 },
-    { f: 3.2, s: -3.1, p: 1.1, sc: 0.86, c: "rgba(255,138,31,0.68)", lw: 2.0 },
-    { f: 4.1, s: 3.8, p: 2.3, sc: 0.72, c: "rgba(255,194,122,0.78)", lw: 1.8 },
-    { f: 2.9, s: -2.2, p: 3.7, sc: 0.94, c: "rgba(255,118,20,0.58)", lw: 1.8 },
-    { f: 5.0, s: 4.4, p: 4.9, sc: 0.58, c: "rgba(255,240,212,0.90)", lw: 2.2 }
+    { f: 2.4, s: 2.6, p: 0.0, sc: 1.00, c: "rgba(185,28,28,0.60)", lw: 2.0 },
+    { f: 3.2, s: -3.1, p: 1.1, sc: 0.86, c: "rgba(229,9,20,0.74)", lw: 2.0 },
+    { f: 4.1, s: 3.8, p: 2.3, sc: 0.72, c: "rgba(255,120,130,0.82)", lw: 1.8 },
+    { f: 2.9, s: -2.2, p: 3.7, sc: 0.94, c: "rgba(239,68,68,0.62)", lw: 1.8 },
+    { f: 5.0, s: 4.4, p: 4.9, sc: 0.58, c: "rgba(255,220,224,0.92)", lw: 2.2 }
   ];
   function silkY(u, t, f, s, p, amp){
     const env = Math.pow(Math.sin(Math.PI * u), 1.35);
@@ -577,7 +577,7 @@ dialog.sheet::backdrop{background:rgba(23,23,12,.35)}
     const energy = Math.max(0.18, Math.min(1, recent));
     const maxAmp = (h * 0.44) * (0.28 + 0.72 * energy);
     wctx.clearRect(0, 0, w, h);
-    wctx.strokeStyle = "rgba(255,168,72,0.24)";
+    wctx.strokeStyle = "rgba(255,65,80,0.24)";
     wctx.lineWidth = 1.2;
     wctx.beginPath();
     for (let i = 1; i < steps; i += 2){
@@ -600,11 +600,11 @@ dialog.sheet::backdrop{background:rgba(23,23,12,.35)}
       wctx.globalAlpha = 1;
     }
     const core = wctx.createLinearGradient(0, cy, w, cy);
-    core.addColorStop(0, "rgba(255,138,31,0)");
-    core.addColorStop(0.22, "rgba(255,165,65,0.68)");
-    core.addColorStop(0.5, "rgba(255,244,223,0.92)");
-    core.addColorStop(0.78, "rgba(255,165,65,0.68)");
-    core.addColorStop(1, "rgba(255,138,31,0)");
+    core.addColorStop(0, "rgba(229,9,20,0)");
+    core.addColorStop(0.22, "rgba(255,59,74,0.70)");
+    core.addColorStop(0.5, "rgba(255,228,232,0.94)");
+    core.addColorStop(0.78, "rgba(255,59,74,0.70)");
+    core.addColorStop(1, "rgba(229,9,20,0)");
     wctx.strokeStyle = core; wctx.lineWidth = 2.0;
     wctx.beginPath(); wctx.moveTo(0, cy); wctx.lineTo(w, cy); wctx.stroke();
   }
@@ -614,33 +614,37 @@ dialog.sheet::backdrop{background:rgba(23,23,12,.35)}
   function drawOrb(now){
     const dt = Math.min(.05, (now - lastT) / 1000 || 0); lastT = now;
     const st = mic.dataset.state, work = st === "work";
-    phase += dt * (work ? 5.2 : 1.6) * (reduce && !work ? .3 : 1); spin += dt * 4.4;
-    const W = orbC.width, cx = W/2, cy = W/2, R = W*.44;
+    phase += dt * (work ? 1.85 : 0.32) * (reduce && !work ? .25 : 1); spin += dt * 4.4;
+    const W = orbC.width, cx = W/2, cy = W/2, R = W*.39;
     octx.clearRect(0,0,W,W);
-    const bg = octx.createRadialGradient(cx, cy*.8, R*.1, cx, cy, R);
-    bg.addColorStop(0,"#3a1804"); bg.addColorStop(.75,"#160802"); bg.addColorStop(1,"#0b0501");
-    octx.fillStyle = bg; octx.beginPath(); octx.arc(cx,cy,R,0,Math.PI*2); octx.fill();
-    octx.save(); octx.beginPath(); octx.arc(cx,cy,R-2,0,Math.PI*2); octx.clip();
-    const rows = 9, cols = 22;
-    for (let r = 0; r < rows; r++){
-      const off = (r - (rows-1)/2) / ((rows-1)/2);
-      for (let c = 0; c < cols; c++){
-        const u = c/(cols-1), x = cx - R + u*2*R;
-        const amp = R*.42*Math.sin(Math.PI*u);
-        const y = cy + Math.sin(u*Math.PI*2 + phase + off*.9) * amp * (1 - Math.abs(off)*.35) + off*R*.16;
-        const a = (.25 + .6*Math.sin(Math.PI*u)) * (1 - Math.abs(off)*.55);
-        octx.fillStyle = `rgba(255,${150 + Math.round(60*(1-Math.abs(off)))},60,${a.toFixed(3)})`;
-        octx.beginPath(); octx.arc(x, y, W*.009*(1.2 - Math.abs(off)*.5), 0, Math.PI*2); octx.fill();
-      }
+    const halo = octx.createRadialGradient(cx, cy, R*.68, cx, cy, R*1.28);
+    halo.addColorStop(0,"rgba(229,9,20,0)"); halo.addColorStop(.32,"rgba(229,9,20,.56)"); halo.addColorStop(.68,"rgba(255,30,30,.18)"); halo.addColorStop(1,"rgba(255,30,30,0)");
+    octx.fillStyle = halo; octx.beginPath(); octx.arc(cx,cy,R*1.28,0,Math.PI*2); octx.fill();
+    const iris = octx.createRadialGradient(cx, cy, 0, cx, cy, R);
+    iris.addColorStop(0,"#ff2626"); iris.addColorStop(.48,"#cc0000"); iris.addColorStop(.84,"#820000"); iris.addColorStop(1,"#2b0000");
+    octx.fillStyle = iris; octx.beginPath(); octx.arc(cx,cy,R,0,Math.PI*2); octx.fill();
+    octx.save(); octx.beginPath(); octx.arc(cx,cy,R*.95,0,Math.PI*2); octx.clip();
+    octx.translate(cx, cy); octx.rotate(phase);
+    octx.fillStyle = "#070707";
+    for (let i = 0; i < 3; i++){
+      octx.save(); octx.rotate(i * Math.PI * 2 / 3);
+      octx.beginPath();
+      octx.moveTo(-R*.10, -R*.16);
+      octx.bezierCurveTo(R*.20, -R*.42, R*.58, -R*.66, R*.94, -R*.30);
+      octx.bezierCurveTo(R*.66, -R*.30, R*.36, -R*.14, R*.16, R*.10);
+      octx.closePath(); octx.fill();
+      octx.restore();
     }
-    octx.shadowColor = "#ff8a1f"; octx.shadowBlur = W*.05; octx.strokeStyle = "#ffd29a"; octx.lineWidth = W*.012;
-    octx.beginPath();
-    for (let i = 0; i <= 60; i++){ const u = i/60, x = cx - R + u*2*R, y = cy + Math.sin(u*Math.PI*2 + phase) * R*.42*Math.sin(Math.PI*u); i ? octx.lineTo(x,y) : octx.moveTo(x,y); }
-    octx.stroke(); octx.restore();
-    octx.shadowColor = "#ff7a00"; octx.shadowBlur = W*.06; octx.strokeStyle = "rgba(255,150,50,.9)"; octx.lineWidth = W*.012;
-    octx.beginPath(); octx.arc(cx,cy,R-1,0,Math.PI*2); octx.stroke();
-    if (work){ octx.strokeStyle = "#fff1dc"; octx.lineWidth = W*.022; octx.lineCap = "round"; octx.beginPath(); octx.arc(cx,cy,R-1,spin,spin+Math.PI*.55); octx.stroke(); }
-    octx.shadowBlur = 0;
+    octx.beginPath(); octx.arc(0, 0, R*.24, 0, Math.PI*2); octx.fill();
+    octx.fillStyle = "#ff2424"; octx.beginPath(); octx.arc(0, 0, R*.09, 0, Math.PI*2); octx.fill();
+    octx.restore();
+    octx.save(); octx.translate(cx - R*.34, cy - R*.44); octx.rotate(-35 * Math.PI / 180);
+    octx.fillStyle = "rgba(255,255,255,0.28)";
+    octx.beginPath(); octx.ellipse(0, 0, R*.16, R*.09, 0, 0, Math.PI*2); octx.fill();
+    octx.restore();
+    octx.strokeStyle = "#050505"; octx.lineWidth = R*.10; octx.beginPath(); octx.arc(cx,cy,R*.95,0,Math.PI*2); octx.stroke();
+    octx.strokeStyle = "rgba(255,48,48,0.72)"; octx.lineWidth = R*.038; octx.beginPath(); octx.arc(cx,cy,R,0,Math.PI*2); octx.stroke();
+    if (work){ octx.strokeStyle = "#ff4b5c"; octx.lineWidth = W*.022; octx.lineCap = "round"; octx.beginPath(); octx.arc(cx,cy,R*1.08,spin,spin+Math.PI*.55); octx.stroke(); }
     if (st === "rec") drawWave();
     requestAnimationFrame(drawOrb);
   }
