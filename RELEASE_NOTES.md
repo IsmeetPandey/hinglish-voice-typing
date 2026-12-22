@@ -1,3 +1,18 @@
+## FlowVoice v5.1.12 — Block Internal Media / YouTube Audio Bleed
+
+Stops YouTube, Reels, music, and video playback on your phone from leaking into voice dictation while keeping quiet-room speech clarity unchanged.
+
+### Highlights
+- **Automatic Media Pause/Silence (`AudioFocus`):** `Recorder.kt` now requests `AUDIOFOCUS_GAIN_TRANSIENT_EXCLUSIVE` when recording starts and abandons it cleanly on `stop()`/`cancel()`, so apps like YouTube, Instagram, and Spotify pause automatically while you speak and resume when you finish.
+- **Smart Echo Cancellation (`VOICE_COMMUNICATION`):** If media audio is still active (`AudioManager.isMusicActive`), `Recorder.kt` automatically selects `AudioSource.VOICE_COMMUNICATION` (engaging Android’s built-in hardware Acoustic Echo Cancellation & Noise Suppression against speaker playback), falling back cleanly to `VOICE_RECOGNITION` / `MIC`. In quiet rooms, it keeps `VOICE_RECOGNITION` at 32 kHz / 64 kbps AAC for maximum Whisper accuracy.
+
+### Downloads
+- **Android:** `FlowVoice-v5.1.12.apk` (updates directly in-app over `v5.1.7`–`v5.1.11`!)
+- **Windows:** `FlowVoice-5.1.12-win-x64.exe` (installer) & `FlowVoice-5.1.12-portable.exe` (portable)
+- **macOS / Linux:** `.dmg`, `.zip`, `.AppImage`, `.deb`
+
+---
+
 ## FlowVoice v5.1.11 — Cleaner Settings UI
 
 Streamlined the Settings screen by removing extra GitHub links/wording and condensing the bottom legal block while keeping in-app updates and required Apache-2.0 attribution intact.

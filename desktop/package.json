@@ -1,7 +1,7 @@
 {
   "name": "flowvoice-desktop",
   "productName": "FlowVoice",
-  "version": "5.1.11",
+  "version": "5.1.12",
   "description": "FlowVoice for Windows, macOS and Linux (based on Wispr by Deepu Gupta, Apache-2.0): speak in Hinglish, Hindi, English or 25+ languages and it types into any app.",
   "author": "IsmeetPandey (based on Wispr by Deepu Gupta)",
   "license": "Apache-2.0",
