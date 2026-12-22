@@ -1,3 +1,16 @@
+## FlowVoice v5.1.7 (Android, Windows, macOS, Linux)
+
+### Fixed & Changed
+- **Fixed in-app updates:** Added a permanent release signing key so future versions update seamlessly in-app without signature mismatches. Updated `Updater.kt` (`ACTION_STATUS`, `FlowVoice-$tag.apk` web fallback, asset scoring, cache cleanup on mismatch).
+  - *One-time upgrade note:* If you installed an earlier debug-signed build (`v5.1.5` / `v5.1.6`), uninstall it once and install **`FlowVoice-v5.1.7.apk`**. All future versions (`v5.1.8+`) will update directly in-app!
+- **Replaced remaining visible app names:** Updated notifications, dialogs, keyboard label (`FlowVoice Keyboard`), mini window, AI chat prompt, and error messages to **FlowVoice**.
+- **New app icon:** Matte dark obsidian rounded icon featuring the crimson Itachi Mangekyou Sharingan eye across all Android launcher densities and Windows/macOS/Linux builds.
+
+### Downloads
+- **Android APK:** `FlowVoice-v5.1.7.apk`
+- **Windows:** `FlowVoice-5.1.7-win-x64.exe` (installer) & `FlowVoice-5.1.7-portable.exe` (portable)
+- **macOS / Linux:** `.dmg`, `.zip`, `.AppImage`, `.deb`
+
 ## FlowVoice v5.1.6 (Android, Windows, macOS, Linux)
 
 ### Changed

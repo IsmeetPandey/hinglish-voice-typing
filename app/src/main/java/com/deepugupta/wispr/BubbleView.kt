@@ -74,7 +74,7 @@ class BubbleView(ctx: Context) : View(ctx) {
     private val pasteIcon = ctx.getDrawable(R.drawable.ic_b_paste)?.mutate()?.apply { setTint(Color.WHITE) }
 
     init {
-        contentDescription = "Start Wispr dictation"
+        contentDescription = "Start FlowVoice dictation"
     }
 
     override fun onAttachedToWindow() {
@@ -95,7 +95,7 @@ class BubbleView(ctx: Context) : View(ctx) {
             peakCeilingDB = -37f
         }
         contentDescription = when (m) {
-            Mode.IDLE -> "Start Wispr dictation"
+            Mode.IDLE -> "Start FlowVoice dictation"
             Mode.REC -> "Listening. Tap the tick to type it, or the cross to cancel"
             Mode.WORK -> "Writing"
             Mode.RETRY -> "Retry dictation"

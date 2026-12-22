@@ -306,7 +306,7 @@ dialog.sheet::backdrop{background:rgba(23,23,12,.35)}
         </div></li>
         <li><div><h2>Allow permissions and talk</h2><p>Allow the mic and turn on Wispr Voice Keyboard once. Then switch to Wispr Voice Keyboard in any app, tap the orb, speak, and your words get typed right there.</p></div></li>
       </ol>
-      <p class="privacy">Your key is locked with Android Keystore encryption on this phone and never shown again. Audio goes straight from your phone to Groq over HTTPS. No Wispr server, no account, no tracking.</p>
+      <p class="privacy">Your key is locked with Android Keystore encryption on this phone and never shown again. Audio goes straight from your phone to Groq over HTTPS. No FlowVoice server, no account, no tracking.</p>
     </section>
 
     <!-- workspace -->
@@ -376,7 +376,7 @@ dialog.sheet::backdrop{background:rgba(23,23,12,.35)}
       </div>
       <p class="status" id="keyEditStatus" style="margin:-8px 0 0"></p>
       <button class="link" id="removeKey" style="justify-self:start;color:var(--err)">Remove key from this device</button>
-      <p class="legal">Stored encrypted (AES-256-GCM, Android Keystore). The app screen never sees your key; only Wispr's secure engine uses it.</p>
+      <p class="legal">Stored encrypted (AES-256-GCM, Android Keystore). The app screen never sees your key; only FlowVoice's secure engine uses it.</p>
       <div class="row"><label for="sttModel">Speech engine<small>Large v3 is most accurate for fast speech</small></label>
         <select class="sel" id="sttModel"></select></div>
       <div class="row"><label for="llmModel">Polish &amp; translate<small>Groq text model</small></label>
@@ -422,7 +422,7 @@ dialog.sheet::backdrop{background:rgba(23,23,12,.35)}
 
     <div class="group" id="updGroup">
       <span class="eyebrow">Updates</span>
-      <div class="row"><label>Wispr v<span id="ver2"></span><small id="updLine">Checks GitHub Releases for new versions</small></label>
+      <div class="row"><label>FlowVoice v<span id="ver2"></span><small id="updLine">Checks GitHub Releases for new versions</small></label>
         <span style="display:flex;gap:6px;flex:none"><button class="btn sm accent hidden" id="updNow">Update</button><button class="btn sm" id="updCheck">Check now</button></span></div>
       <div class="row"><label for="updMode">New versions<small>Auto: downloads on Wi-Fi and verifies it, then one tap installs. Your key and settings stay.</small></label>
         <select class="sel" id="updMode"><option value="auto">Auto download</option><option value="notify">Just notify me</option><option value="off">Off</option></select></div>
@@ -445,7 +445,7 @@ dialog.sheet::backdrop{background:rgba(23,23,12,.35)}
 (() => {
   "use strict";
   const N = window.WisprNative;
-  if (!N) { document.body.innerHTML = '<p style="padding:24px;font-family:sans-serif">Wispr by Deepu Gupta runs inside its Android app.</p>'; return; }
+  if (!N) { document.body.innerHTML = '<p style="padding:24px;font-family:sans-serif">FlowVoice runs inside its Android app.</p>'; return; }
 
   /* ---------- data ---------- */
   const LANGS = [
@@ -526,7 +526,7 @@ dialog.sheet::backdrop{background:rgba(23,23,12,.35)}
   const PERMS = [
     ["mic","Microphone","So FlowVoice can hear you"],
     ["a11y","Auto-type floating bubble (Accessibility)","Wispr Flow style: orb pops up over any keyboard and types directly into the box (auto-hides on payment apps)"],
-    ["ime","Wispr Voice Keyboard","Direct dictation from the keyboard with Mini Window — no Accessibility needed"],
+    ["ime","FlowVoice Keyboard","Direct dictation from the keyboard with Mini Window — no Accessibility needed"],
     ["overlay","Overlay-only orb (no Accessibility)","Fallback orb shown when a keyboard is open. Copies text so you paste it manually"],
     ["notif","Notifications","Tells you if something fails, with a Retry button"],
     ["battery","Run in background","Keeps the bubble ready so the phone doesn't stop it"]
@@ -832,7 +832,7 @@ dialog.sheet::backdrop{background:rgba(23,23,12,.35)}
     const hasNew = !!U.latest;
     const show = U.configured && hasNew && (U.skipped !== U.latest || busy || st === "error" || st === "needperm" || U.force);
     card.classList.toggle("hidden", !show);
-    if (hasNew) $("updTitle").textContent = "Wispr v" + U.latest + " is out";
+    if (hasNew) $("updTitle").textContent = "FlowVoice v" + U.latest + " is out";
     $("updNotes").textContent = (U.notes || "").replace(/\r/g, "").replace(/^#+\s*/gm, "").trim() || "Bug fixes and improvements.";
     const bar = $("updBar"); bar.classList.toggle("hidden", !(st === "downloading" || st === "verifying" || st === "installing"));
     bar.classList.toggle("indet", st !== "downloading" || !U.progress);
@@ -842,7 +842,7 @@ dialog.sheet::backdrop{background:rgba(23,23,12,.35)}
       verifying: "Checking the file and signature…",
       installing: "Installing… the app restarts by itself.",
       ready: "Downloaded and verified. Tap Install.",
-      needperm: U.msg || "Allow \"Install unknown apps\" for Wispr, then come back.",
+      needperm: U.msg || "Allow \"Install unknown apps\" for FlowVoice, then come back.",
       error: U.msg || "Update failed.",
       available: U.size ? "Size " + (U.size / 1048576).toFixed(1) + " MB" : ""
     }[st] || "";

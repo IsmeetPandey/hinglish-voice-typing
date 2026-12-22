@@ -39,7 +39,7 @@ class UpdateError(message: String, val keyMismatch: Boolean = false, val noRelea
  * The repo is baked in at build time (GitHub Actions passes github.repository), so forks check their own releases.
  */
 object Updater {
-    const val ACTION_STATUS = "com.deepugupta.wispr.UPDATE_STATUS"
+    const val ACTION_STATUS = "com.ismeetpandey.flowvoice.UPDATE_STATUS"
     private const val API = "https://api.github.com/repos/"
     private const val WEB = "https://github.com/"
     private const val APP_GAP_MS = 6L * 60 * 60 * 1000      // app open: at most every 6 h
@@ -249,7 +249,7 @@ object Updater {
         runCatching { ctx.getSystemService(ConnectivityManager::class.java).isActiveNetworkMetered }.getOrDefault(true)
 
     private fun req(url: String) = Request.Builder().url(url)
-        .header("User-Agent", "Wispr-by-Deepu-Gupta/${BuildConfig.VERSION_NAME} (Android ${Build.VERSION.RELEASE})")
+        .header("User-Agent", "FlowVoice/${BuildConfig.VERSION_NAME} (Android ${Build.VERSION.RELEASE})")
 
     private fun fetchLatest(ctx: Context): Release {
         val r = fetchRelease(ctx)
@@ -297,7 +297,7 @@ object Updater {
             val url = a.optString("browser_download_url")
             if (name.equals("SHA256SUMS.txt", true)) sums = url
             if (!name.endsWith(".apk", true)) continue
-            val score = (if (name.contains("wispr", true)) 2 else 0) + (if (name.contains("release", true) || !name.contains("debug", true)) 1 else 0)
+            val score = (if (name.contains("flowvoice", true) || name.contains("wispr", true)) 2 else 0) + (if (name.contains("release", true) || !name.contains("debug", true)) 1 else 0)
             if (score > bestScore) {
                 bestScore = score; apkUrl = url; apkName = name; size = a.optLong("size")
                 sha = a.optString("digest").removePrefix("sha256:").takeIf { it.length == 64 } ?: ""
@@ -318,9 +318,9 @@ object Updater {
             val loc = r.header("Location") ?: throw IOException("GitHub ${r.code}")
             val tag = Uri.decode(loc.substringAfter("/releases/tag/", "").substringBefore('?'))
             if (tag.isBlank()) throw UpdateError("No release published yet on github.com/$repo", noRelease = true)
-            val name = "Wispr-by-Deepu-Gupta-$tag.apk"
+            val name = "FlowVoice-$tag.apk"
             val dl = "$WEB$repo/releases/download/$tag/"
-            return Release(tag.removePrefix("v"), tag, "Wispr $tag", "", "$WEB$repo/releases/tag/$tag", dl + name, name, 0, "", dl + "SHA256SUMS.txt")
+            return Release(tag.removePrefix("v"), tag, "FlowVoice $tag", "", "$WEB$repo/releases/tag/$tag", dl + name, name, 0, "", dl + "SHA256SUMS.txt")
         }
     }
 
@@ -362,7 +362,7 @@ object Updater {
             throw UpdateError("Blocked a download from an unknown site ($host).")
         }
         val dir = File(ctx.filesDir, "updates").apply { mkdirs() }
-        val out = File(dir, "wispr-" + rel.version.replace(Regex("[^A-Za-z0-9._-]"), "_") + ".apk")
+        val out = File(dir, "flowvoice-" + rel.version.replace(Regex("[^A-Za-z0-9._-]"), "_") + ".apk")
         val part = File(dir, out.name + ".part")
         val expected = rel.sha256.ifBlank { runCatching { fetchSum(rel) }.getOrDefault("") }.lowercase()
         cancel = false
@@ -401,7 +401,7 @@ object Updater {
             throw UpdateError("The download got corrupted (checksum didn't match). Please try again.")
         }
         if (!quiet) emit(ctx, JSONObject().put("state", "verifying"))
-        try { verifyApk(ctx, part) } catch (e: Exception) { part.delete(); throw e }
+        try { verifyApk(ctx, part) } catch (e: Exception) { part.delete(); if (e is UpdateError && e.keyMismatch) cleanup(ctx, keep = null); throw e }
         out.delete()
         if (!part.renameTo(out)) { part.copyTo(out, overwrite = true); part.delete() }
         cleanup(ctx, keep = out)
@@ -462,8 +462,8 @@ object Updater {
         if (a.isNotEmpty() && m.isNotEmpty() && a.intersect(m).isEmpty()) throw UpdateError(KEY_MISMATCH, keyMismatch = true)
     }
 
-    const val KEY_MISMATCH = "This update is signed with a different key than the Wispr on your phone, so Android can't install it on top. " +
-        "Uninstall Wispr once, then install the new APK from GitHub. Future updates will then work in-app."
+    const val KEY_MISMATCH = "This update is signed with a different key than the FlowVoice app on your phone, so Android can't install it on top. " +
+        "Uninstall the old version once, then install the latest FlowVoice APK from GitHub. All future updates will work directly in-app."
 
     private fun cleanup(ctx: Context, keep: File?) {
         File(ctx.filesDir, "updates").listFiles()?.forEach { if (it != keep) it.delete() }
@@ -477,7 +477,7 @@ object Updater {
     private fun install(ctx: Context, f: File, version: String) {
         if (!canInstall(ctx)) {
             pendingInstall = true
-            emit(ctx, JSONObject().put("state", "needperm").put("msg", "Allow \"Install unknown apps\" for Wispr, then come back."))
+            emit(ctx, JSONObject().put("state", "needperm").put("msg", "Allow \"Install unknown apps\" for FlowVoice, then come back."))
             return
         }
         emit(ctx, JSONObject().put("state", "installing"))

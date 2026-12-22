@@ -47,7 +47,7 @@
         <service
             android:name=".WisprImeService"
             android:exported="true"
-            android:label="Wispr Voice Keyboard"
+            android:label="FlowVoice Keyboard"
             android:permission="android.permission.BIND_INPUT_METHOD">
             <intent-filter>
                 <action android:name="android.view.InputMethod" />

@@ -209,7 +209,7 @@ class OrbService : Service() {
 
     private fun start() {
         if (!Perms.mic(this)) { toast("Allow the microphone first"); open("mic"); return }
-        if (Store.get(this).apiKey.isBlank()) { toast("Add your Groq key in Wispr first"); open(null); return }
+        if (Store.get(this).apiKey.isBlank()) { toast("Add your Groq key in FlowVoice first"); open(null); return }
         fg(true)
         if (!recorder.start()) { fg(false); toast("Mic is busy in another app"); return }
         Beep.play(this, true)

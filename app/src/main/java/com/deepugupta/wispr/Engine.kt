@@ -69,7 +69,7 @@ object Engine {
             val st = Store.get(app)
             try {
                 val key = st.apiKey
-                if (key.isBlank()) throw GroqError("Add your API key in the Wispr app first.", false, auth = true)
+                if (key.isBlank()) throw GroqError("Add your API key in the FlowVoice app first.", false, auth = true)
                 val base = st.str("baseUrl").ifBlank { Groq.DEFAULT_BASE }
                 val out = withRetry(app, onStatus) {
                     val chain = CooldownManager.preferHealthy(Models.textChain(st.str("llm")))
@@ -106,7 +106,7 @@ object Engine {
         val st = Store.get(app)
         try {
             val key = st.apiKey
-            if (key.isBlank()) throw GroqError("Add your Groq / API key in the Wispr app first.", false, auth = true)
+            if (key.isBlank()) throw GroqError("Add your Groq / API key in the FlowVoice app first.", false, auth = true)
             val base = st.str("baseUrl").ifBlank { Groq.DEFAULT_BASE }
             if (base == Groq.DEFAULT_BASE) syncModels(key)
             val item = st.item(id) ?: throw GroqError("That recording is gone.", false)

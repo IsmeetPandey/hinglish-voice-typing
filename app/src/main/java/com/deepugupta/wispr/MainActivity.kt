@@ -190,7 +190,7 @@ class MainActivity : Activity() {
         js("window.WisprOnResume&&WisprOnResume()")
         if (fromBubble && Perms.mic(this)) {
             fromBubble = false
-            Toast.makeText(this, "Mic allowed. You can now use Wispr Voice Keyboard.", Toast.LENGTH_LONG).show()
+            Toast.makeText(this, "Mic allowed. You can now use FlowVoice.", Toast.LENGTH_LONG).show()
             moveTaskToBack(true)
         }
     }
@@ -211,7 +211,7 @@ class MainActivity : Activity() {
         val sp = getSharedPreferences("perm_flags", MODE_PRIVATE)
         if (sp.getBoolean(perm, false) && !shouldShowRequestPermissionRationale(perm)) {
             // Android stops showing the popup after 2 denials: send the user to App info instead.
-            Toast.makeText(this, "Tap Permissions and allow it for Wispr", Toast.LENGTH_LONG).show()
+            Toast.makeText(this, "Tap Permissions and allow it for FlowVoice", Toast.LENGTH_LONG).show()
             openAppInfo()
         } else {
             sp.edit().putBoolean(perm, true).apply()
@@ -232,11 +232,11 @@ class MainActivity : Activity() {
             "notif" -> if (Build.VERSION.SDK_INT >= 33) askRuntime(Manifest.permission.POST_NOTIFICATIONS) else openAppInfo()
             "ime" -> when {
                 !Perms.imeEnabled(this) -> {
-                    Toast.makeText(this, "Turn ON \"Wispr Voice Keyboard\", then come back and tap Allow again", Toast.LENGTH_LONG).show()
+                    Toast.makeText(this, "Turn ON \"FlowVoice Keyboard\", then come back and tap Allow again", Toast.LENGTH_LONG).show()
                     if (!safeStart(Intent(Settings.ACTION_INPUT_METHOD_SETTINGS))) openAppInfo()
                 }
                 else -> {
-                    Toast.makeText(this, "Choose \"Wispr Voice Keyboard\" in the list", Toast.LENGTH_LONG).show()
+                    Toast.makeText(this, "Choose \"FlowVoice Keyboard\" in the list", Toast.LENGTH_LONG).show()
                     (getSystemService(INPUT_METHOD_SERVICE) as InputMethodManager).showInputMethodPicker()
                 }
             }

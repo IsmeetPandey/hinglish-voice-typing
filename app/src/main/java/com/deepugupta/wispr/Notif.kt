@@ -28,7 +28,7 @@ object Notif {
         val nm = nm(ctx)
         if (nm.getNotificationChannel(CH) == null) {
             nm.createNotificationChannel(
-                NotificationChannel(CH, "Wispr status", NotificationManager.IMPORTANCE_LOW).apply {
+                NotificationChannel(CH, "FlowVoice status", NotificationManager.IMPORTANCE_LOW).apply {
                     description = "Listening and retry alerts"
                 }
             )
@@ -36,7 +36,7 @@ object Notif {
         if (nm.getNotificationChannel(CH_UPD) == null) {
             nm.createNotificationChannel(
                 NotificationChannel(CH_UPD, "App updates", NotificationManager.IMPORTANCE_DEFAULT).apply {
-                    description = "Tells you when a new Wispr version is out on GitHub"
+                    description = "Tells you when a new FlowVoice version is out on GitHub"
                 }
             )
         }
@@ -52,7 +52,7 @@ object Notif {
         ensure(ctx)
         return Notification.Builder(ctx, CH)
             .setSmallIcon(R.drawable.ic_stat_mic)
-            .setContentTitle("Wispr is listening")
+            .setContentTitle("FlowVoice is listening")
             .setContentText("Tap the bubble again to type it in")
             .setOngoing(true)
             .setContentIntent(openApp(ctx))
@@ -63,7 +63,7 @@ object Notif {
         ensure(ctx)
         return Notification.Builder(ctx, CH)
             .setSmallIcon(R.drawable.ic_stat_mic)
-            .setContentTitle("Wispr orb is on")
+            .setContentTitle("FlowVoice orb is on")
             .setContentText("Tap the orb to talk. Text is copied, then paste it.")
             .setOngoing(true)
             .setContentIntent(openApp(ctx))
@@ -122,7 +122,7 @@ object Notif {
         val text = if (ready) "Downloaded and checked. Tap Install, it takes a few seconds." else "Tap to see what's new and update inside the app."
         val n = Notification.Builder(ctx, CH_UPD)
             .setSmallIcon(R.drawable.ic_stat_update)
-            .setContentTitle("Wispr $version is available")
+            .setContentTitle("FlowVoice $version is available")
             .setContentText(text)
             .setStyle(Notification.BigTextStyle().bigText(if (title.isNotBlank() && !title.contains(version)) "$title\n$text" else text))
             .setAutoCancel(true)
@@ -138,7 +138,7 @@ object Notif {
         val pi = PendingIntent.getActivity(ctx, 45, confirm, PendingIntent.FLAG_IMMUTABLE or PendingIntent.FLAG_UPDATE_CURRENT)
         val n = Notification.Builder(ctx, CH_UPD)
             .setSmallIcon(R.drawable.ic_stat_update)
-            .setContentTitle("Wispr update is ready")
+            .setContentTitle("FlowVoice update is ready")
             .setContentText("Tap to install it")
             .setAutoCancel(true)
             .setContentIntent(pi)
@@ -150,7 +150,7 @@ object Notif {
         ensure(ctx)
         val n = Notification.Builder(ctx, CH_UPD)
             .setSmallIcon(R.drawable.ic_stat_update)
-            .setContentTitle("Wispr update didn't install")
+            .setContentTitle("FlowVoice update didn't install")
             .setContentText(msg)
             .setStyle(Notification.BigTextStyle().bigText(msg))
             .setAutoCancel(true)
@@ -163,7 +163,7 @@ object Notif {
         ensure(ctx)
         val n = Notification.Builder(ctx, CH_UPD)
             .setSmallIcon(R.drawable.ic_stat_update)
-            .setContentTitle("Wispr updated to $version")
+            .setContentTitle("FlowVoice updated to $version")
             .setContentText("All set. Your key and settings are kept.")
             .setAutoCancel(true)
             .setContentIntent(openApp(ctx))
