@@ -1,3 +1,17 @@
+## FlowVoice v5.1.13 — Cleaner Accessibility Permission Description (Android)
+
+Small Android polish release simplifying the Accessibility permission description while keeping all license, copyright, `NOTICE`, and Settings footer attributions intact.
+
+### Highlights
+- Removed the redundant `(based on Wispr by Deepu Gupta)` parenthetical from `a11y_desc` in `strings.xml` so Android Accessibility Settings displays only the clear functional permission explanation.
+- Retained `copyright`, `LICENSE`, `NOTICE`, and the compact Apache-2.0 Settings footer unchanged.
+
+### Downloads
+- **Android:** `FlowVoice-v5.1.13.apk` (updates directly in-app over `v5.1.7`–`v5.1.12`)
+- **Windows / Linux:** Latest desktop installers remain on [`v5.1.12`](https://github.com/IsmeetPandey/hinglish-voice-typing/releases/tag/v5.1.12).
+
+---
+
 ## FlowVoice v5.1.12 — Block Internal Media / YouTube Audio Bleed
 
 Stops YouTube, Reels, music, and video playback on your phone from leaking into voice dictation while keeping quiet-room speech clarity unchanged.
