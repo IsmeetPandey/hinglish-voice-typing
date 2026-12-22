@@ -98,12 +98,34 @@ class OrbService : Service() {
         if (runCatching { wm.addView(p, pl) }.isSuccess) probe = p else setShown(true)
     }
 
+    private var imeVisible = false
+    private var autoStartDoneForSession = false
+    private val autoStartRun = Runnable {
+        val stStore = Store.get(this)
+        if (!stStore.bool("bubble") || !stStore.bool("autoStartRec")) return@Runnable
+        if (!imeVisible || !shown || st != St.IDLE) return@Runnable
+        if (!Perms.mic(this) || stStore.apiKey.isBlank()) return@Runnable
+        autoStartDoneForSession = true
+        start()
+    }
+
     private fun setShown(on: Boolean) {
         val v = view ?: return
+        val wasVisible = imeVisible
+        imeVisible = on
+        if (!on) {
+            h.removeCallbacks(autoStartRun)
+            autoStartDoneForSession = false
+        }
         val want = on || st != St.IDLE
-        if (want == shown) return
-        if (want) { if (runCatching { wm.addView(v, lp) }.isSuccess) shown = true }
-        else { runCatching { wm.removeView(v) }; shown = false }
+        if (want != shown) {
+            if (want) { if (runCatching { wm.addView(v, lp) }.isSuccess) shown = true }
+            else { runCatching { wm.removeView(v) }; shown = false }
+        }
+        if (on && !wasVisible && shown && st == St.IDLE && !autoStartDoneForSession && Store.get(this).bool("autoStartRec")) {
+            h.removeCallbacks(autoStartRun)
+            h.postDelayed(autoStartRun, 250)
+        }
     }
 
     override fun onStartCommand(i: Intent?, f: Int, id: Int): Int = START_STICKY
@@ -208,6 +230,8 @@ class OrbService : Service() {
     }
 
     private fun start() {
+        h.removeCallbacks(autoStartRun)
+        autoStartDoneForSession = true
         if (!Perms.mic(this)) { toast("Allow the microphone first"); open("mic"); return }
         if (Store.get(this).apiKey.isBlank()) { toast("Add your Groq key in FlowVoice first"); open(null); return }
         fg(true)

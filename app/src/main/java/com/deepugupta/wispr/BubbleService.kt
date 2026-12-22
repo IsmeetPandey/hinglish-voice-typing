@@ -217,6 +217,22 @@ class BubbleService : AccessibilityService() {
     private fun imeWindow(): AccessibilityWindowInfo? =
         try { windows.firstOrNull { it.type == AccessibilityWindowInfo.TYPE_INPUT_METHOD } } catch (e: Exception) { null }
 
+    private var imeSessionActive = false
+    private var autoStartDoneForSession = false
+    private val autoStartRun = Runnable {
+        if (!store.bool("bubble") || !store.bool("autoStartRec")) return@Runnable
+        if (!shown || st != St.IDLE || imeWindow() == null) return@Runnable
+        if (::panel.isInitialized && panel.isOpen) return@Runnable
+        val activePkg = runCatching { rootInActiveWindow?.packageName?.toString() }.getOrNull()
+        if (PaymentShield.isProtected(activePkg)) return@Runnable
+        val focus = inserter.focusedEditable()
+        if (focus != null && (focus.packageName?.toString() == packageName || PaymentShield.isProtected(focus.packageName?.toString()) || focus.isPassword || numeric(focus))) return@Runnable
+        if (focus == null && activePkg == packageName) return@Runnable
+        if (!Perms.mic(this) || store.apiKey.isBlank()) return@Runnable
+        autoStartDoneForSession = true
+        startRec()
+    }
+
     private fun evaluate() {
         if (view == null) return
         val ime = imeWindow()
@@ -226,18 +242,35 @@ class BubbleService : AccessibilityService() {
             if (r.top > 0) imeTop = r.top
         }
         if (st == St.REC || st == St.WORK || st == St.RETRY) { show(); return }
-        if (::panel.isInitialized && panel.isOpen) { hide(); return }
+        if (::panel.isInitialized && panel.isOpen) { h.removeCallbacks(autoStartRun); hide(); return }
         if (!store.bool("bubble") || ime == null) {
+            h.removeCallbacks(autoStartRun)
+            if (ime == null) {
+                imeSessionActive = false
+                autoStartDoneForSession = false
+            }
             if (st == St.PASTE && ime == null) { /* keep Paste visible until it times out */ show(); return }
             hide()
             return
         }
         val activePkg = runCatching { rootInActiveWindow?.packageName?.toString() }.getOrNull()
-        if (PaymentShield.isProtected(activePkg)) { hide(); return }
+        if (PaymentShield.isProtected(activePkg)) { h.removeCallbacks(autoStartRun); hide(); return }
         val focus = inserter.focusedEditable()
-        if (focus != null && (focus.packageName?.toString() == packageName || PaymentShield.isProtected(focus.packageName?.toString()) || focus.isPassword || numeric(focus))) { hide(); return }
-        if (focus == null && activePkg == packageName) { hide(); return }
+        if (focus != null && (focus.packageName?.toString() == packageName || PaymentShield.isProtected(focus.packageName?.toString()) || focus.isPassword || numeric(focus))) {
+            h.removeCallbacks(autoStartRun)
+            hide()
+            return
+        }
+        if (focus == null && activePkg == packageName) { h.removeCallbacks(autoStartRun); hide(); return }
         show()
+        if (!imeSessionActive) {
+            imeSessionActive = true
+            autoStartDoneForSession = false
+        }
+        if (store.bool("autoStartRec") && !autoStartDoneForSession && st == St.IDLE) {
+            h.removeCallbacks(autoStartRun)
+            h.postDelayed(autoStartRun, 250)
+        }
     }
 
     private fun numeric(n: AccessibilityNodeInfo): Boolean {
@@ -283,8 +316,10 @@ class BubbleService : AccessibilityService() {
     private val maxRun = Runnable { stopRec() }
 
     private fun startRec() {
-        if (!Perms.mic(this)) { hold = false; toast("Allow the microphone for Wispr first"); openApp("mic"); return }
-        if (store.apiKey.isBlank()) { hold = false; toast("Open Wispr and add your Groq key first"); openApp(null); return }
+        h.removeCallbacks(autoStartRun)
+        autoStartDoneForSession = true
+        if (!Perms.mic(this)) { hold = false; toast("Allow the microphone for FlowVoice first"); openApp("mic"); return }
+        if (store.apiKey.isBlank()) { hold = false; toast("Open FlowVoice and add your Groq key first"); openApp(null); return }
         inserter.remember()
         goForeground()
         if (!recorder.start()) {

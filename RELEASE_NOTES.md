@@ -1,3 +1,21 @@
+## FlowVoice v5.1.9 — Auto-Start Recording Toggle (Separate From Floating Bubble)
+
+Adds a dedicated hands-free toggle so the floating orb can appear when your keyboard opens **and** automatically begin listening after a brief settle delay — completely separate from the show-bubble toggle.
+
+### Highlights
+- **Two Independent Controls in Settings:**
+  1. **Floating bubble over keyboard** (`ON` by default): Automatically shows the Itachi Sharingan orb whenever a keyboard opens.
+  2. **Auto-start recording on keyboard** (`OFF` by default): When enabled, the orb appears first and automatically starts recording 250ms later — once per keyboard-open session.
+- **Smart Safety Guards:** Never auto-starts on password, numeric/phone fields, inside FlowVoice itself, while the Mini Window is open, or in `PaymentShield` protected UPI/banking apps. Canceling (`✕`) or finishing (`✓`) does not re-trigger recording until the keyboard closes and reopens.
+- **Works in Both Modes:** Supported in both the Accessibility auto-type bubble (`BubbleService.kt`) and the Android 11+ overlay-only fallback (`OrbService.kt`).
+
+### Downloads
+- **Android:** `FlowVoice-v5.1.9.apk` (updates directly in-app over `v5.1.7` / `v5.1.8`!)
+- **Windows:** `FlowVoice-5.1.9-win-x64.exe` (installer) & `FlowVoice-5.1.9-portable.exe` (portable)
+- **macOS / Linux:** `.dmg`, `.zip`, `.AppImage`, `.deb`
+
+---
+
 ## FlowVoice v5.1.8 — Full Itachi Crimson-Obsidian Visual Theme
 
 Cohesive visual upgrade bringing the Itachi Mangekyou Sharingan crimson-and-obsidian palette across every Android and desktop surface — without removing or changing any functionality.
