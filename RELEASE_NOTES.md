@@ -1,3 +1,18 @@
+## FlowVoice v5.1.10 — Auto-Start Toggle in Settings → Text & App-Switch Reset
+
+Moves the **Auto-start recording on tap** switch directly into **Settings → Text** for quick access and improves cross-app transitions (e.g., jumping straight into a WhatsApp chat box).
+
+### Highlights
+- **Moved to Settings → Text:** Enable **`Auto-start recording on tap`** right alongside `Hindi script`, `Fix misheard words`, and `Copy automatically`.
+- **Cross-App Session Reset:** Switching directly to another app with a message box (like WhatsApp) cleanly resets the auto-start trigger while still preventing loops inside the same chat after tapping `✕` or `✓`.
+
+### Downloads
+- **Android:** `FlowVoice-v5.1.10.apk` (updates directly in-app over `v5.1.7`–`v5.1.9`!)
+- **Windows:** `FlowVoice-5.1.10-win-x64.exe` (installer) & `FlowVoice-5.1.10-portable.exe` (portable)
+- **macOS / Linux:** `.dmg`, `.zip`, `.AppImage`, `.deb`
+
+---
+
 ## FlowVoice v5.1.9 — Auto-Start Recording Toggle (Separate From Floating Bubble)
 
 Adds a dedicated hands-free toggle so the floating orb can appear when your keyboard opens **and** automatically begin listening after a brief settle delay — completely separate from the show-bubble toggle.

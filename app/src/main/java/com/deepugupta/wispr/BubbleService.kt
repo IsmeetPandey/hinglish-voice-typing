@@ -219,6 +219,7 @@ class BubbleService : AccessibilityService() {
 
     private var imeSessionActive = false
     private var autoStartDoneForSession = false
+    private var lastAutoPkg: String? = null
     private val autoStartRun = Runnable {
         if (!store.bool("bubble") || !store.bool("autoStartRec")) return@Runnable
         if (!shown || st != St.IDLE || imeWindow() == null) return@Runnable
@@ -248,6 +249,7 @@ class BubbleService : AccessibilityService() {
             if (ime == null) {
                 imeSessionActive = false
                 autoStartDoneForSession = false
+                lastAutoPkg = null
             }
             if (st == St.PASTE && ime == null) { /* keep Paste visible until it times out */ show(); return }
             hide()
@@ -263,9 +265,13 @@ class BubbleService : AccessibilityService() {
         }
         if (focus == null && activePkg == packageName) { h.removeCallbacks(autoStartRun); hide(); return }
         show()
-        if (!imeSessionActive) {
+        val curPkg = focus?.packageName?.toString() ?: activePkg
+        if (!imeSessionActive || (curPkg != null && lastAutoPkg != null && curPkg != lastAutoPkg)) {
             imeSessionActive = true
             autoStartDoneForSession = false
+            lastAutoPkg = curPkg
+        } else if (lastAutoPkg == null && curPkg != null) {
+            lastAutoPkg = curPkg
         }
         if (store.bool("autoStartRec") && !autoStartDoneForSession && st == St.IDLE) {
             h.removeCallbacks(autoStartRun)

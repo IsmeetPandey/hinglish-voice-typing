@@ -394,7 +394,6 @@ dialog.sheet::backdrop{background:rgba(23,23,12,.35)}
       <span class="eyebrow">Appearance</span>
       <div class="row"><label for="darkSw">Dark mode</label><input type="checkbox" class="switch" id="darkSw"></div>
       <div class="row"><label for="a11yBubbleSw">Floating bubble over keyboard<small>Shows up with any keyboard. Accessibility mode auto-types directly into the box (hides on payment apps); overlay-only mode copies to clipboard.</small></label><input type="checkbox" class="switch" id="a11yBubbleSw"></div>
-      <div class="row"><label for="autoStartRecSw">Auto-start recording on keyboard<small>Separate toggle: orb shows when the keyboard opens, then automatically starts listening (skips password, number &amp; payment apps).</small></label><input type="checkbox" class="switch" id="autoStartRecSw"></div>
       <div class="row"><label for="holdSel">Hold the bubble<small>Mini window: modes, Hindi/Hinglish toggle, Edit text, AI models, AI chat</small></label>
         <select class="sel" id="holdSel"><option value="panel">Mini window</option><option value="talk">Push-to-talk</option></select></div>
       <!-- DESKTOP_SETTINGS -->
@@ -407,6 +406,7 @@ dialog.sheet::backdrop{background:rgba(23,23,12,.35)}
 
     <div class="group">
       <span class="eyebrow">Text</span>
+      <div class="row"><label for="autoStartRecSw">Auto-start recording on tap<small>When you tap a message box (e.g. WhatsApp) and the keyboard opens, the orb shows and automatically starts listening (skips password, number &amp; payment apps).</small></label><input type="checkbox" class="switch" id="autoStartRecSw"></div>
       <div class="row"><label for="hindiSw">Hindi script (हिन्दी)<small>Off = Hinglish, always: “kal meeting hai”. On = Devanagari: “कल मीटिंग है”.</small></label><input type="checkbox" class="switch" id="hindiSw"></div>
       <div class="row"><label>Writes in<small id="writesIn">Hinglish</small></label></div>
       <div class="row"><label for="fixWrite">Fix misheard words<small>Write mode: repairs words the mic got wrong when you speak fast. Never rewords.</small></label><input type="checkbox" class="switch" id="fixWrite"></div>
