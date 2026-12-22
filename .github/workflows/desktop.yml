@@ -1,7 +1,5 @@
 # Wispr by Deepu Gupta. Copyright 2026 Deepu Gupta. SPDX-License-Identifier: Apache-2.0
-# Push a tag like desktop-v4.1.4 -> installers for Windows, macOS and Linux are added to the release v4.1.4 (next to the APK).
-# The Android updater only picks the .apk asset, so extra files on that release are safe.
-# Or: Actions -> "Build PC app" -> Run workflow (installers appear under Artifacts).
+# Push a tag like desktop-v5.1.11 -> Windows & Linux installers publish right away; macOS uploads separately if a runner is available.
 name: Build PC app
 
 on:
@@ -17,7 +15,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        os: [windows-latest, macos-latest, ubuntu-latest]
+        os: [windows-latest, ubuntu-latest]
     runs-on: ${{ matrix.os }}
     timeout-minutes: 40
     defaults:
@@ -38,8 +36,6 @@ jobs:
           name: flowvoice-${{ matrix.os }}
           path: |
             desktop/dist/*.exe
-            desktop/dist/*.dmg
-            desktop/dist/*.zip
             desktop/dist/*.AppImage
             desktop/dist/*.deb
             desktop/dist/latest*.yml
@@ -58,9 +54,44 @@ jobs:
         with:
           path: files
           merge-multiple: true
-      # Everything lives on the normal release page next to the APK: desktop-v5.1.5 -> v5.1.5.
-      - name: Upload to the v* release (created if the APK build has not made it yet)
+      - name: Upload Windows & Linux installers to the v* release
         run: |
           tag="v${GITHUB_REF_NAME#desktop-v}"
           gh release view "$tag" >/dev/null 2>&1 || gh release create "$tag" --title "FlowVoice $tag" --generate-notes --latest=false
           gh release upload "$tag" files/* --clobber
+
+  macos:
+    runs-on: macos-latest
+    timeout-minutes: 40
+    continue-on-error: true
+    defaults:
+      run:
+        working-directory: desktop
+    env:
+      GH_TOKEN: ${{ github.token }}
+      GH_REPO: ${{ github.repository }}
+    steps:
+      - uses: actions/checkout@v6
+      - uses: actions/setup-node@v5
+        with:
+          node-version: "24"
+          cache: npm
+          cache-dependency-path: desktop/package-lock.json
+      - run: npm ci
+      - run: npm test
+      - run: npm run dist -- --publish never
+      - uses: actions/upload-artifact@v5
+        with:
+          name: flowvoice-macos-latest
+          path: |
+            desktop/dist/*.dmg
+            desktop/dist/*.zip
+            desktop/dist/latest*.yml
+            desktop/dist/*.blockmap
+          if-no-files-found: error
+      - name: Upload macOS installers to the v* release
+        if: startsWith(github.ref, 'refs/tags/desktop-v')
+        run: |
+          tag="v${GITHUB_REF_NAME#desktop-v}"
+          gh release view "$tag" >/dev/null 2>&1 || gh release create "$tag" --title "FlowVoice $tag" --generate-notes --latest=false
+          gh release upload "$tag" dist/*.dmg dist/*.zip dist/latest*.yml dist/*.blockmap --clobber

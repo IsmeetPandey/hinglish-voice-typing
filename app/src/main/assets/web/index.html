@@ -319,8 +319,7 @@ dialog.sheet::backdrop{background:rgba(23,23,12,.35)}
         <div class="acts">
           <button class="btn sm accent" id="updGo">Update now</button>
           <button class="link" id="updMore">What's new</button>
-          <button class="link" id="updWeb">GitHub page</button>
-          <button class="link" id="updLater" style="margin-left:auto">Later</button>
+                    <button class="link" id="updLater" style="margin-left:auto">Later</button>
         </div>
       </section>
       <section class="perms hidden" id="perms" aria-label="Finish setup">
@@ -418,22 +417,20 @@ dialog.sheet::backdrop{background:rgba(23,23,12,.35)}
     <div class="group">
       <span class="eyebrow">Spellings</span>
       <p style="font-size:.875rem;color:var(--ink-2);margin-top:-6px">One per line: <code>heard = correct</code>, or just a name/word. These also teach the mic your words, so it gets them right even when you speak fast.</p>
-      <textarea class="spell" id="spell" spellcheck="false" placeholder="deepu gupta = Deepu Gupta&#10;whats app = WhatsApp&#10;Groq"></textarea>
+      <textarea class="spell" id="spell" spellcheck="false" placeholder="flow voice = FlowVoice&#10;whats app = WhatsApp&#10;Groq"></textarea>
     </div>
 
     <div class="group" id="updGroup">
       <span class="eyebrow">Updates</span>
-      <div class="row"><label>FlowVoice v<span id="ver2"></span><small id="updLine">Checks GitHub Releases for new versions</small></label>
+      <div class="row"><label>FlowVoice v<span id="ver2"></span><small id="updLine">Checks for new versions</small></label>
         <span style="display:flex;gap:6px;flex:none"><button class="btn sm accent hidden" id="updNow">Update</button><button class="btn sm" id="updCheck">Check now</button></span></div>
       <div class="row"><label for="updMode">New versions<small>Auto: downloads on Wi-Fi and verifies it, then one tap installs. Your key and settings stay.</small></label>
         <select class="sel" id="updMode"><option value="auto">Auto download</option><option value="notify">Just notify me</option><option value="off">Off</option></select></div>
-      <button class="link" id="updWeb2" style="justify-self:start">Open releases on GitHub</button>
-      <p class="legal">Every update is checked before install: same app, same signing key, checksum from GitHub. A fake APK can't sneak in.</p>
+      <p class="legal">Every update is verified before install (matching app, signing key, and checksum).</p>
     </div>
 
     <div class="group">
-      <p class="about"><strong>FlowVoice</strong> by IsmeetPandey (based on <strong>Wispr</strong> by Deepu Gupta) · v<span id="ver"></span> · Uses your own Groq key; Groq's own limits apply.</p>
-      <p class="legal" id="legal">&copy; 2026 Deepu Gupta (original Wispr). Modified with dual-mode floating auto-type bubble. Open source under the Apache License 2.0. Free to use, modify and share under its terms; provided as is, without warranty.</p>
+      <p class="legal" id="legal">FlowVoice v<span id="ver"></span> · Apache-2.0 · &copy; 2026 Deepu Gupta (original Wispr)</p>
     </div>
   </div>
 </dialog>
@@ -857,9 +854,8 @@ dialog.sheet::backdrop{background:rgba(23,23,12,.35)}
     const go = $("updGo");
     go.disabled = st === "verifying" || st === "installing";
     go.textContent = st === "downloading" ? "Cancel" : st === "ready" ? "Install" : st === "error" ? "Try again" : "Update now";
-    $("updWeb").classList.toggle("hidden", !(st === "error" || U.keyMismatch));
     $("ver2").textContent = U.current || S.version;
-    const line = !U.configured ? "In-app updates turn on when built by GitHub Actions" :
+    const line = !U.configured ? "In-app updates are currently unavailable" :
       st === "checking" ? "Checking…" :
       hasNew ? "v" + U.latest + " available" :
       st === "error" ? (U.msg || "Couldn't check") :
@@ -871,7 +867,6 @@ dialog.sheet::backdrop{background:rgba(23,23,12,.35)}
     $("updNow").disabled = busy;
     $("updNow").textContent = st === "ready" ? "Install" : "Update";
     $("updMode").value = U.mode || "auto";
-    $("updWeb2").classList.toggle("hidden", !U.page);
   }
   const loadUpd = () => { try { U = JSON.parse(N.updateState()); } catch { U = {}; } renderUpd(); };
   let updAsk = false, updAskT = null;
@@ -888,8 +883,6 @@ dialog.sheet::backdrop{background:rgba(23,23,12,.35)}
   $("updGo").onclick = () => { if (U.state === "downloading") N.cancelUpdate(); else N.startUpdate(); };
   $("updMore").onclick = () => { const n = $("updNotes"); n.classList.toggle("open"); $("updMore").textContent = n.classList.contains("open") ? "Less" : "What's new"; };
   $("updLater").onclick = () => { if (U.latest) N.skipUpdate(U.latest); U.skipped = U.latest; U.force = false; renderUpd(); toast("OK, it stays in Settings → Updates"); };
-  $("updWeb").onclick = () => N.openReleasePage();
-  $("updWeb2").onclick = () => N.openReleasePage();
   $("updCheck").onclick = () => {
     updAsk = true; U.state = "checking"; renderUpd(); N.checkUpdate();
     clearTimeout(updAskT); updAskT = setTimeout(() => { if (!updAsk) return; loadUpd(); if (U.state === "checking") U.state = "error"; updResult(); renderUpd(); }, 25000);

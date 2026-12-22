@@ -1,3 +1,19 @@
+## FlowVoice v5.1.11 — Cleaner Settings UI
+
+Streamlined the Settings screen by removing extra GitHub links/wording and condensing the bottom legal block while keeping in-app updates and required Apache-2.0 attribution intact.
+
+### Highlights
+- **Cleaner Updates Section:** Removed the `GitHub page` and `Open releases on GitHub` links and shortened update status copy while keeping silent in-app update checks and signature/checksum verification.
+- **Updated Spellings Example:** Replaced the leftover placeholder example with `flow voice = FlowVoice`.
+- **Compact Legal Line:** Condensed the About/legal footer to a single clean Apache-2.0 attribution line.
+
+### Downloads
+- **Android:** `FlowVoice-v5.1.11.apk` (updates directly in-app over `v5.1.7`–`v5.1.10`!)
+- **Windows:** `FlowVoice-5.1.11-win-x64.exe` (installer) & `FlowVoice-5.1.11-portable.exe` (portable)
+- **macOS / Linux:** `.dmg`, `.zip`, `.AppImage`, `.deb`
+
+---
+
 ## FlowVoice v5.1.10 — Auto-Start Toggle in Settings → Text & App-Switch Reset
 
 Moves the **Auto-start recording on tap** switch directly into **Settings → Text** for quick access and improves cross-app transitions (e.g., jumping straight into a WhatsApp chat box).
