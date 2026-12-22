@@ -183,8 +183,8 @@ class BubbleView(ctx: Context) : View(ctx) {
         drawOrb(c, cx, cy, r, amp, a)
         if (mode == Mode.WORK) {
             arc.strokeWidth = d(2.0f)
-            arc.color = 0xFFFFB25C.toInt()
-            arc.alpha = (230 * a).toInt()
+            arc.color = 0xFFFF4B4B.toInt()
+            arc.alpha = (240 * a).toInt()
             val start = (phase * 57.3f * 1.6f) % 360f
             rect.set(cx - r - d(2.5f), cy - r - d(2.5f), cx + r + d(2.5f), cy + r + d(2.5f))
             c.drawArc(rect, start, 85f, false, arc)
@@ -195,9 +195,9 @@ class BubbleView(ctx: Context) : View(ctx) {
             val bx = cx + r * 0.72f
             val by = cy + r * 0.72f
             fill.shader = null
-            fill.color = if (mode == Mode.RETRY) 0xFFE8590C.toInt() else 0xFFFF8A1F.toInt()
+            fill.color = if (mode == Mode.RETRY) 0xFFB91C1C.toInt() else 0xFFDC2626.toInt()
             c.drawCircle(bx, by, br, fill)
-            stroke.shader = null; stroke.color = 0xFF1A0A02.toInt(); stroke.strokeWidth = d(1.2f)
+            stroke.shader = null; stroke.color = 0xFF1A0404.toInt(); stroke.strokeWidth = d(1.2f)
             c.drawCircle(bx, by, br, stroke)
             val s = d(5.5f)
             icon.setBounds((bx - s).toInt(), (by - s).toInt(), (bx + s).toInt(), (by + s).toInt())
@@ -206,58 +206,9 @@ class BubbleView(ctx: Context) : View(ctx) {
     }
 
     private fun drawOrb(c: Canvas, cx: Float, cy: Float, r: Float, amp: Float, alpha: Float) {
-        val key = "$cx|$cy|$r"
-        if (key != shaderKey) {
-            shaderKey = key
-            glow.shader = RadialGradient(cx, cy, r * 1.28f,
-                intArrayOf(0x00FF7A1A, 0x00FF7A1A, 0x80FF7A1A.toInt(), 0x26FF7A1A, 0x00FF7A1A),
-                floatArrayOf(0f, 0.68f, 0.78f, 0.88f, 1f), Shader.TileMode.CLAMP)
-            body.shader = RadialGradient(cx, cy + r * 0.25f, r,
-                intArrayOf(0xFF3A1804.toInt(), 0xFF1C0A02.toInt(), 0xFF0C0501.toInt()),
-                floatArrayOf(0f, 0.6f, 1f), Shader.TileMode.CLAMP)
-        }
-        val a255 = (255 * alpha).toInt()
-        glow.alpha = a255
-        c.drawCircle(cx, cy, r * 1.28f, glow)
-        body.alpha = a255
-        c.drawCircle(cx, cy, r, body)
-
-        val cols = 11
-        val rows = 5
-        val waveA = r * 0.28f * amp
-        for (i in 0 until cols) {
-            val u = i / (cols - 1f) * 2f - 1f
-            val x = cx + u * r * 0.82f
-            val base = cy + waveA * sin(u * PI.toFloat() * 1.2f + phase)
-            val twist = cos(u * PI.toFloat() * 1.05f + phase * 0.7f)
-            val edge = 1f - abs(u) * 0.55f
-            for (j in 0 until rows) {
-                val v = j / (rows - 1f) * 2f - 1f
-                val y = base + v * r * 0.30f * twist
-                if (hypot(x - cx, y - cy) > r * 0.88f) continue
-                val depth = (v * twist + 1f) / 2f
-                dot.color = if (depth > 0.6f) 0xFFFFC27A.toInt() else 0xFFFF8A2A.toInt()
-                dot.alpha = ((55 + 185 * depth * edge) * alpha).toInt().coerceIn(0, 255)
-                c.drawCircle(x, y, d(0.6f + 0.7f * depth), dot)
-            }
-        }
-        path.reset()
-        val steps = 20
-        for (k in 0..steps) {
-            val u = k / steps.toFloat() * 2f - 1f
-            val x = cx + u * r * 0.92f
-            val y = cy + waveA * sin(u * PI.toFloat() * 1.2f + phase)
-            if (k == 0) path.moveTo(x, y) else path.lineTo(x, y)
-        }
-        line.strokeWidth = d(3.2f); line.color = 0xFFFF7A1A.toInt(); line.alpha = (65 * alpha).toInt()
-        c.drawPath(path, line)
-        line.strokeWidth = d(1.2f); line.color = 0xFFFFD9A0.toInt(); line.alpha = (235 * alpha).toInt()
-        c.drawPath(path, line)
-
-        rim.strokeWidth = d(1.2f)
-        rim.color = 0xFFFFA24A.toInt()
-        rim.alpha = (200 * alpha).toInt()
-        c.drawCircle(cx, cy, r, rim)
+        val rotSpeed = if (mode == Mode.WORK) 60f else 18f
+        val rotDeg = (phase * rotSpeed) % 360f
+        SharinganIcon.draw(c, cx, cy, r, rotDeg, alpha)
     }
 
     /**

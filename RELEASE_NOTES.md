@@ -1,3 +1,14 @@
+## FlowVoice v5.1.6 (Android, Windows, macOS, Linux)
+
+### Changed
+- Replaced the floating orb & voice keyboard orb symbol with a crisp, animated **Itachi Mangekyou Sharingan eye** (crimson iris, 3 curved black pinwheel blades, crimson pupil dot, slow idle spin & fast spin while transcribing).
+- Everything else stays identical to v5.1.5 (`FlowVoice` by `IsmeetPandey`, Accessibility auto-type bubble + `PaymentShield` + `WisprImeService` + overlay-only fallback + smart-list cleanup).
+
+### Downloads
+- **Android APK:** `FlowVoice-v5.1.6.apk`
+- **Windows:** `FlowVoice-5.1.6-win-x64.exe` (installer) & `FlowVoice-5.1.6-portable.exe` (portable)
+- **macOS / Linux:** `.dmg`, `.zip`, `.AppImage`, `.deb`
+
 ## FlowVoice v5.1.5 (Android, Windows, macOS, Linux)
 
 ### Added & Changed

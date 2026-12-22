@@ -694,58 +694,15 @@ class WisprImeService : InputMethodService() {
             val h = height.toFloat()
             val cx = w / 2f
             val cy = h / 2f
-            val r = min(w, h) * 0.45f
-
-            pBg.shader = RadialGradient(
-                cx, cy * 0.8f, r * 0.95f,
-                intArrayOf(Color.parseColor("#471E05"), Color.parseColor("#170802"), Color.parseColor("#0B0401")),
-                floatArrayOf(0f, 0.72f, 1f),
-                Shader.TileMode.CLAMP
-            )
-            canvas.drawCircle(cx, cy, r, pBg)
-
-            canvas.save()
-            path.reset()
-            path.addCircle(cx, cy, r - 2f, Path.Direction.CW)
-            canvas.clipPath(path)
-
-            val rows = 7
-            val cols = 18
-            for (row in 0 until rows) {
-                val off = (row - (rows - 1) / 2f) / ((rows - 1) / 2f)
-                for (col in 0 until cols) {
-                    val u = col / (cols - 1f)
-                    val x = cx - r + u * 2f * r
-                    val amp = r * 0.40f * sin(PI.toFloat() * u)
-                    val y = cy + sin(u * PI.toFloat() * 2f + phase + off * 0.85f) * amp * (1f - abs(off) * 0.35f) + off * r * 0.14f
-                    val alpha = ((0.26f + 0.58f * sin(PI.toFloat() * u)) * (1f - abs(off) * 0.5f) * 255f).toInt().coerceIn(0, 255)
-                    val green = (145 + (65 * (1f - abs(off))).toInt()).coerceIn(0, 255)
-                    pDot.color = Color.argb(alpha, 255, green, 55)
-                    canvas.drawCircle(x, y, max(1.2f, w * 0.011f * (1.2f - abs(off) * 0.45f)), pDot)
-                }
-            }
-
-            pLine.color = Color.parseColor("#FFD29A")
-            pLine.strokeWidth = max(1.5f, w * 0.016f)
-            path.reset()
-            for (i in 0..44) {
-                val u = i / 44f
-                val x = cx - r + u * 2f * r
-                val y = cy + sin(u * PI.toFloat() * 2f + phase) * r * 0.40f * sin(PI.toFloat() * u)
-                if (i == 0) path.moveTo(x, y) else path.lineTo(x, y)
-            }
-            canvas.drawPath(path, pLine)
-            canvas.restore()
-
-            pRim.color = Color.argb(225, 255, 148, 45)
-            pRim.strokeWidth = max(1.5f, w * 0.018f)
-            canvas.drawCircle(cx, cy, r - 1f, pRim)
+            val r = min(w, h) * 0.42f
+            val rotDeg = (phase * (if (working) 55f else 12f)) % 360f
+            SharinganIcon.draw(canvas, cx, cy, r, rotDeg, 1f)
 
             if (working) {
-                pRim.color = Color.parseColor("#FFF1DC")
+                pRim.color = 0xFFFF4B4B.toInt()
                 pRim.strokeWidth = max(2.2f, w * 0.028f)
                 val deg = (spin * 180f / PI.toFloat()) % 360f
-                canvas.drawArc(cx - r + 1f, cy - r + 1f, cx + r - 1f, cy + r - 1f, deg, 100f, false, pRim)
+                canvas.drawArc(cx - r - 2f, cy - r - 2f, cx + r + 2f, cy + r + 2f, deg, 100f, false, pRim)
             }
             postInvalidateOnAnimation()
         }
