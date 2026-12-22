@@ -12,7 +12,7 @@
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; img-src data:; connect-src 'none'; frame-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
 <meta name="author" content="Deepu Gupta">
 <meta name="copyright" content="Copyright 2026 Deepu Gupta. Apache-2.0">
-<title>Smith Pandey</title>
+<title>FlowVoice</title>
 <style>
 :root{
   --bg: #fbf7f2;
@@ -266,8 +266,8 @@ dialog.sheet::backdrop{background:rgba(23,23,12,.35)}
 <div class="app">
   <header>
     <div class="brand">
-      <div class="wordmark" aria-label="Smith Pandey">smith pandey<i class="dot"></i></div>
-      <div class="byline">voice typing · Hinglish</div>
+      <div class="wordmark" aria-label="FlowVoice">flowvoice<i class="dot"></i></div>
+      <div class="byline">by IsmeetPandey</div>
     </div>
     <div class="head-actions">
     <button class="icon-btn" id="themeBtn" aria-label="Dark mode" aria-pressed="false"><svg class="sun" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg><svg class="moon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2"/><path d="M12 20v2"/><path d="m4.93 4.93 1.41 1.41"/><path d="m17.66 17.66 1.41 1.41"/><path d="M2 12h2"/><path d="M20 12h2"/><path d="m6.34 17.66-1.41 1.41"/><path d="m19.07 4.93-1.41 1.41"/></svg></button>
@@ -293,7 +293,7 @@ dialog.sheet::backdrop{background:rgba(23,23,12,.35)}
   <main id="main">
     <!-- onboarding -->
     <section class="onboard hidden" id="onboard">
-      <h1>Speak it.<br><em>Wispr</em> writes it.</h1>
+      <h1>Speak it.<br><em>FlowVoice</em> writes it.</h1>
       <p class="lead">Talk in Hinglish, Hindi, English or 24 more languages. Get clean text you can paste into WhatsApp, Gmail, notes, anywhere.</p>
       <ol class="steps">
         <li><div><h2>Get a free Groq key</h2><p>Open <a href="https://console.groq.com/keys" target="_blank" rel="noopener">console.groq.com/keys</a>, sign in, tap <b>Create API Key</b> and copy it. It starts with <code>gsk_</code>.</p></div></li>
@@ -327,7 +327,7 @@ dialog.sheet::backdrop{background:rgba(23,23,12,.35)}
         <h2>Finish setup</h2>
         <p>Allow these once. Wispr Voice Keyboard then works in every app.</p>
         <ul class="plist" id="permList"></ul>
-        <div class="tip hidden" id="restrictedTip">Android says <b>"Restricted setting"</b>? Tap <button class="link" data-perm="appinfo">Open App info</button>, then <b>&#8942;</b> (top right) &rarr; <b>Allow restricted settings</b>. Then come back and turn on the Smith Pandey bubble.</div>
+        <div class="tip hidden" id="restrictedTip">Android says <b>"Restricted setting"</b>? Tap <button class="link" data-perm="appinfo">Open App info</button>, then <b>&#8942;</b> (top right) &rarr; <b>Allow restricted settings</b>. Then come back and turn on the FlowVoice bubble.</div>
       </section>
       <div class="editor">
         <label for="out" class="sr">Your text</label>
@@ -431,7 +431,7 @@ dialog.sheet::backdrop{background:rgba(23,23,12,.35)}
     </div>
 
     <div class="group">
-      <p class="about"><strong>Smith Pandey</strong> (based on <strong>Wispr</strong> by Deepu Gupta) · v<span id="ver"></span> · Uses your own Groq key; Groq's own limits apply.</p>
+      <p class="about"><strong>FlowVoice</strong> by IsmeetPandey (based on <strong>Wispr</strong> by Deepu Gupta) · v<span id="ver"></span> · Uses your own Groq key; Groq's own limits apply.</p>
       <p class="legal" id="legal">&copy; 2026 Deepu Gupta (original Wispr). Modified with dual-mode floating auto-type bubble. Open source under the Apache License 2.0. Free to use, modify and share under its terms; provided as is, without warranty.</p>
     </div>
   </div>
@@ -524,7 +524,7 @@ dialog.sheet::backdrop{background:rgba(23,23,12,.35)}
 
   /* ---------- permissions ---------- */
   const PERMS = [
-    ["mic","Microphone","So Smith Pandey can hear you"],
+    ["mic","Microphone","So FlowVoice can hear you"],
     ["a11y","Auto-type floating bubble (Accessibility)","Wispr Flow style: orb pops up over any keyboard and types directly into the box (auto-hides on payment apps)"],
     ["ime","Wispr Voice Keyboard","Direct dictation from the keyboard with Mini Window — no Accessibility needed"],
     ["overlay","Overlay-only orb (no Accessibility)","Fallback orb shown when a keyboard is open. Copies text so you paste it manually"],

@@ -13,8 +13,10 @@ Third-party components (bundled via Gradle, each under the Apache License 2.0):
   - AndroidX WebKit (The Android Open Source Project)
 Speech and AI features call the Groq API (groq.com) with the user's own key.
 
-Modifications in this distribution ("Smith Pandey"):
-  - App display name updated to "Smith Pandey" and applicationId set to com.smithpandey.wispr.
+Modifications in this distribution ("FlowVoice"):
+  - App display name updated to "FlowVoice" (top-bar byline "by IsmeetPandey"),
+    Android applicationId set to com.ismeetpandey.flowvoice, and desktop appId set
+    to com.ismeetpandey.flowvoice.desktop.
   - Restored optional Accessibility floating auto-type bubble (BubbleService, Inserter, Panel,
     PaymentShield, accessibility_config.xml) from v5.0.2 alongside v5.1.4's WisprImeService,
     OrbService (overlay-only fallback), and upgraded Prompts.kt.

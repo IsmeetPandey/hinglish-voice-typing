@@ -1,13 +1,13 @@
-# Smith Pandey
+# FlowVoice
 
 > Free, open-source Wispr Flow alternative for Android, Windows, macOS, and Linux. Built for Roman Hinglish, Hindi, English, and 25+ languages using the free Groq Whisper API (BYOK, no account, no tracking).
 
 ## Overview
-Smith Pandey (based on Wispr by Deepu Gupta / ALWAYSWISPR, Apache-2.0) restores the v5.0.2 Accessibility auto-typing floating bubble (with `PaymentShield` for UPI/banking apps) inside v5.1.4 alongside the upgraded Wispr Voice Keyboard (IME), silk-ribbon waveform UI, Mini Window (Write/Polish/Translate/Edit/AI Chat), smart-list cleanup prompts, and the zero-Accessibility overlay-only orb fallback.
+FlowVoice (based on Wispr by Deepu Gupta / ALWAYSWISPR, Apache-2.0) restores the v5.0.2 Accessibility auto-typing floating bubble (with `PaymentShield` for UPI/banking apps) inside v5.1.4 alongside the upgraded Wispr Voice Keyboard (IME), silk-ribbon waveform UI, Mini Window (Write/Polish/Translate/Edit/AI Chat), smart-list cleanup prompts, and the zero-Accessibility overlay-only orb fallback.
 
 ## Key Facts
-- App Name: Smith Pandey
-- Android Package ID: com.smithpandey.wispr
+- App Name: FlowVoice
+- Android Package ID: com.ismeetpandey.flowvoice
 - License: Apache-2.0 (retains original LICENSE, NOTICE, and copyright 2026 Deepu Gupta)
 - Primary Use Case: Roman Hinglish voice typing (English/Latin letters only, no Devanagari by default)
 - Android UX Options:

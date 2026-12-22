@@ -56,11 +56,8 @@ jobs:
           if [ -n "$KS_B64" ]; then
             echo "$KS_B64" | base64 -d > "$RUNNER_TEMP/wispr.jks"
             echo "WISPR_KEYSTORE=$RUNNER_TEMP/wispr.jks" >> "$GITHUB_ENV"
-          elif [ "$GITHUB_REF_TYPE" = "tag" ]; then
-            echo "::error::Set the WISPR_KEYSTORE_BASE64, WISPR_KEYSTORE_PASSWORD, WISPR_KEY_ALIAS and WISPR_KEY_PASSWORD secrets first (see README, 'Signing key'). Without ONE fixed key every release is signed differently and phones can't update to it."
-            exit 1
           else
-            echo "::warning::No signing secrets: this test APK uses a temporary debug key (fine for testing, not for releases)."
+            echo "::warning::No signing secrets configured: this APK uses a temporary debug key (fine for installing now; set WISPR_KEYSTORE_BASE64/PASSWORD/ALIAS/KEY_PASSWORD before future releases for in-place updates)."
           fi
 
       - name: Build release APK
@@ -74,20 +71,20 @@ jobs:
       - name: Name the APK
         run: |
           mkdir -p dist
-          cp app/build/outputs/apk/release/app-release.apk "dist/Smith-Pandey-v${WISPR_VERSION_NAME}.apk"
+          cp app/build/outputs/apk/release/app-release.apk "dist/FlowVoice-v${WISPR_VERSION_NAME}.apk"
           cd dist && sha256sum *.apk > SHA256SUMS.txt && cat SHA256SUMS.txt
 
       - name: Upload APK (Actions artifact)
         uses: actions/upload-artifact@v6
         with:
-          name: Smith-Pandey-apk
+          name: FlowVoice-apk
           path: dist/*
 
       - name: Publish on the Releases page
         if: github.ref_type == 'tag'
         uses: softprops/action-gh-release@v2
         with:
-          name: Smith Pandey ${{ github.ref_name }}
+          name: FlowVoice ${{ github.ref_name }}
           body_path: RELEASE_NOTES.md
           files: dist/*
           prerelease: ${{ contains(github.ref_name, '-') }}

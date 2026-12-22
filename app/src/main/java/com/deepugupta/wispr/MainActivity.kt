@@ -241,7 +241,7 @@ class MainActivity : Activity() {
                 }
             }
             "a11y" -> {
-                Toast.makeText(this, "Turn ON \"Smith Pandey bubble\". If it is grey: App info → ⋮ → Allow restricted settings", Toast.LENGTH_LONG).show()
+                Toast.makeText(this, "Turn ON \"FlowVoice bubble\". If it is grey: App info → ⋮ → Allow restricted settings", Toast.LENGTH_LONG).show()
                 val me = ComponentName(this, BubbleService::class.java).flattenToString()
                 val detail = Intent("android.settings.ACCESSIBILITY_DETAILS_SETTINGS")
                     .putExtra("android.provider.extra.ACCESSIBILITY_SERVICE_COMPONENT_NAME", me)
@@ -250,7 +250,7 @@ class MainActivity : Activity() {
                 }
             }
             "overlay" -> {
-                Toast.makeText(this, "Turn ON \"Allow display over other apps\" for Smith Pandey", Toast.LENGTH_LONG).show()
+                Toast.makeText(this, "Turn ON \"Allow display over other apps\" for FlowVoice", Toast.LENGTH_LONG).show()
                 if (!safeStart(Intent(Settings.ACTION_MANAGE_OVERLAY_PERMISSION, Uri.parse("package:$packageName")))) openAppInfo()
             }
             "battery" -> {

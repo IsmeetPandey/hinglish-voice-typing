@@ -29,7 +29,7 @@ android {
     compileSdk = 37
 
     defaultConfig {
-        applicationId = "com.smithpandey.wispr"
+        applicationId = "com.ismeetpandey.flowvoice"
         minSdk = 26
         targetSdk = 37
         versionCode = System.getenv("WISPR_VERSION_CODE")?.toIntOrNull() ?: codeOf(wisprVersion)

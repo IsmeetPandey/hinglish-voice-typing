@@ -1,7 +1,7 @@
 // Update check for the PC app. Desktop installers sit on the normal v* release next to the APK, so a release counts only if it has a desktop installer.
 // check() finds the release; main.js downloads and installs it inside the app (electron-updater) where the OS allows it.
 // Wispr by Deepu Gupta. Copyright 2026 Deepu Gupta. SPDX-License-Identifier: Apache-2.0
-const REPO = "DeepuExplainsAi/ALWAYSWISPR";
+const REPO = "IsmeetPandey/hinglish-voice-typing";
 const INSTALLER = /(win-x64\.exe|\.dmg|\.AppImage|\.deb)$/i;
 
 const parse = (v) => String(v).replace(/^\D+/, "").split("-")[0].split(".").map((n) => parseInt(n, 10) || 0);

@@ -1,3 +1,17 @@
+## FlowVoice v5.1.5 (Android, Windows, macOS, Linux)
+
+### Added & Changed
+- Rebranded to **FlowVoice** (`by IsmeetPandey` in the UI top bar) — based on `Wispr by Deepu Gupta` (Apache-2.0).
+- Restored the **v5.0.2 Accessibility auto-typing floating bubble** (`BubbleService`, `Inserter`, `Panel`, `PaymentShield`, `accessibility_config.xml`) alongside **v5.1.4**'s upgraded `WisprImeService` (orb + silk-ribbon wave + built-in Mini Window), `OrbService` (overlay-only fallback), and smart-list cleanup prompts.
+- Added `sizePreset` bridge parity to `Panel.kt` and automatic duplicate-orb suppression (`OrbService` stops while Accessibility bubble is active).
+- Pointed Android and Desktop update checkers to `IsmeetPandey/hinglish-voice-typing`.
+- Standalone Android package ID: `com.ismeetpandey.flowvoice`.
+
+### Downloads
+- **Android APK:** `FlowVoice-v5.1.5.apk`
+- **Windows:** `FlowVoice-5.1.5-win-x64.exe` (installer) & `FlowVoice-5.1.5-portable.exe` (portable)
+- **macOS / Linux:** `.dmg`, `.zip`, `.AppImage`, `.deb`
+
 ## Wispr v5.1.4 (Android, Windows, macOS, Linux)
 
 ### Changed — orb only shows while a keyboard is open (Android)

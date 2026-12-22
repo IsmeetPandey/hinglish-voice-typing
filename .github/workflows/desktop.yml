@@ -35,7 +35,7 @@ jobs:
       - run: npm run dist -- --publish never
       - uses: actions/upload-artifact@v5
         with:
-          name: wispr-${{ matrix.os }}
+          name: flowvoice-${{ matrix.os }}
           path: |
             desktop/dist/*.exe
             desktop/dist/*.dmg
@@ -58,9 +58,9 @@ jobs:
         with:
           path: files
           merge-multiple: true
-      # Everything lives on the normal release page next to the APK: desktop-v4.1.4 -> v4.1.4.
+      # Everything lives on the normal release page next to the APK: desktop-v5.1.5 -> v5.1.5.
       - name: Upload to the v* release (created if the APK build has not made it yet)
         run: |
           tag="v${GITHUB_REF_NAME#desktop-v}"
-          gh release view "$tag" >/dev/null 2>&1 || gh release create "$tag" --title "Wispr $tag" --generate-notes --latest=false
+          gh release view "$tag" >/dev/null 2>&1 || gh release create "$tag" --title "FlowVoice $tag" --generate-notes --latest=false
           gh release upload "$tag" files/* --clobber
